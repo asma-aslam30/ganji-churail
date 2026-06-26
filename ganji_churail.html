@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ganji Churail Ki Duniya 🧙‍♀️</title>
+<style>
+:root {
+  --bg: #08001a;
+  --panel: #110028;
+  --card: #1a003d;
+  --purple: #7c3aed;
+  --purple2: #a855f7;
+  --gold: #f59e0b;
+  --gold2: #fcd34d;
+  --green: #10b981;
+  --red: #ef4444;
+  --pink: #ec4899;
+  --text: #f3e8ff;
+  --dim: #a78bfa;
+  --border: rgba(168,85,247,0.3);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+canvas#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+/* ALL SCREENS share this wrapper */
+.screen{position:fixed;inset:0;z-index:10;overflow-y:auto;display:none;flex-direction:column;align-items:center;justify-content:center}
+.screen.show{display:flex}
+
+/* ── INTRO ── */
+#s-intro{background:radial-gradient(ellipse at 50% 40%,#1a0035,#08001a 70%);padding:24px;text-align:center}
+.logo-ghost{font-size:clamp(90px,16vw,150px);animation:floatBig 3s ease-in-out infinite;filter:drop-shadow(0 0 30px #a855f7)}
+@keyframes floatBig{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(4deg)}}
+.game-title{font-size:clamp(1.8rem,5vw,3.5rem);font-weight:900;background:linear-gradient(135deg,var(--gold),var(--purple2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:2px;margin-bottom:8px}
+.game-sub{color:var(--dim);font-size:1rem;margin-bottom:30px;font-style:italic}
+.tagline-box{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:16px;padding:18px 24px;max-width:520px;margin:0 auto 36px;line-height:1.7;color:var(--gold2);font-size:.95rem}
+.btn{display:inline-block;padding:16px 44px;border-radius:50px;border:none;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all .25s;letter-spacing:.5px}
+.btn-main{background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;box-shadow:0 0 24px rgba(168,85,247,.5)}
+.btn-main:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 0 40px rgba(168,85,247,.8)}
+.btn-sec{background:transparent;border:1px solid var(--border);color:var(--dim);padding:11px 28px;font-size:.95rem;margin-top:12px}
+.btn-sec:hover{border-color:var(--purple2);color:var(--purple2)}
+
+/* ── GAME SCREEN ── */
+#s-game{background:transparent;justify-content:flex-start;align-items:stretch}
+.game-wrap{position:relative;z-index:1;display:flex;width:100%;min-height:100vh}
+
+/* Sidebar */
+#sidebar{width:200px;min-height:100vh;background:var(--panel);border-right:1px solid var(--border);padding:16px 12px;display:flex;flex-direction:column;gap:14px;flex-shrink:0;overflow-y:auto}
+.sb-block{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px}
+.sb-label{font-size:.65rem;text-transform:uppercase;letter-spacing:2px;color:var(--dim);margin-bottom:8px}
+.hair-emoji-big{font-size:2.4rem;display:block;text-align:center;margin:4px 0;transition:all .5s}
+.hair-bar{height:7px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;margin-top:8px}
+.hair-bar-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));border-radius:4px;transition:width .7s ease}
+.wisdom-num{font-size:1.6rem;font-weight:900;color:var(--gold)}
+.wisdom-bar{height:7px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;margin-top:6px}
+.wisdom-bar-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:4px;transition:width .6s ease}
+.q-dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.q-dot{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:.65rem;cursor:default;transition:all .4s}
+.q-dot.earned{background:var(--gold);border-color:var(--gold2);box-shadow:0 0 10px var(--gold);color:#000;font-weight:900}
+.ep-list{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.ep-row{display:flex;align-items:center;gap:7px;font-size:.7rem;color:var(--dim)}
+.ep-pip{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18);flex-shrink:0;transition:all .3s}
+.ep-pip.done{background:var(--green);box-shadow:0 0 6px var(--green)}
+.ep-pip.cur{background:var(--gold);box-shadow:0 0 6px var(--gold);animation:pip-pulse 1.4s infinite}
+@keyframes pip-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+.journal{display:flex;flex-direction:column;gap:5px;margin-top:6px;max-height:110px;overflow-y:auto}
+.j-entry{font-size:.67rem;color:var(--dim);padding:5px 7px;background:rgba(255,255,255,.03);border-radius:6px;border-left:2px solid var(--purple);line-height:1.4}
+
+/* Audio controls */
+.audio-bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.audio-btn{background:rgba(124,58,237,.2);border:1px solid var(--border);color:var(--dim);padding:4px 9px;border-radius:20px;font-size:.7rem;cursor:pointer;transition:all .2s}
+.audio-btn:hover{border-color:var(--purple2);color:var(--text)}
+.audio-btn.off{opacity:.4}
+
+/* Main stage */
+#main{flex:1;display:flex;flex-direction:column;min-height:100vh;overflow-y:auto}
+#ep-header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--panel);border-bottom:1px solid var(--border)}
+.ep-badge{background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;padding:5px 14px;border-radius:20px;font-size:.8rem;font-weight:700;white-space:nowrap}
+.ep-title{font-size:1rem;font-weight:700;color:var(--gold2)}
+
+/* Scene stage */
+#scene-stage{position:relative;background:var(--card);border-bottom:1px solid var(--border);overflow:hidden;min-height:340px;display:flex;align-items:center;justify-content:center}
+.scene-bg-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(80px,18vw,200px);opacity:.08;pointer-events:none;user-select:none}
+.scene-label{position:absolute;top:10px;left:16px;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:rgba(168,85,247,.5)}
+.stage-inner{position:relative;z-index:2;display:flex;align-items:center;gap:32px;padding:24px;flex-wrap:wrap;justify-content:center;width:100%}
+
+/* Ganji SVG */
+#ganji-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+#ganji-svg{animation:float-ganji 3s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(168,85,247,.65));overflow:visible}
+@keyframes float-ganji{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+#ganji-svg.glow-gold{filter:drop-shadow(0 0 28px rgba(245,158,11,.9)) drop-shadow(0 0 10px rgba(168,85,247,.7))}
+#ganji-svg.shake{animation:shake-ganji .5s}
+@keyframes shake-ganji{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+
+/* Hair strand animations */
+@keyframes strandGrow{0%{stroke-dashoffset:200;opacity:0}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes strandFall{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(30px)}}
+.strand-new{animation:strandGrow .7s ease forwards}
+.strand-fall{animation:strandFall .5s ease forwards}
+
+/* Scene text panel */
+#scene-text-panel{flex:1;min-width:220px;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.speech-bubble{background:rgba(26,0,61,.9);border:2px solid var(--border);border-radius:20px;padding:16px 18px;position:relative}
+.speech-bubble::before{content:'';position:absolute;left:-12px;top:24px;border:6px solid transparent;border-right-color:var(--border)}
+.speaker-tag{font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.speaker-tag.ganji{color:var(--purple2)}
+.speaker-tag.narrator{color:var(--gold)}
+.speaker-tag.player{color:var(--green)}
+.speaker-tag.boss{color:var(--red)}
+#dialogue-text{font-size:.98rem;line-height:1.65;color:var(--text)}
+.scene-desc{font-size:.82rem;color:var(--dim);font-style:italic;padding:6px 0;line-height:1.5}
+
+/* Choices */
+#choices-wrap{padding:16px 20px;display:flex;flex-direction:column;gap:10px;background:var(--panel);border-top:1px solid var(--border)}
+.choice{background:var(--card);border:2px solid var(--border);border-radius:13px;padding:14px 18px;cursor:pointer;font-size:.93rem;text-align:left;color:var(--text);transition:all .25s;display:flex;align-items:center;gap:10px;width:100%}
+.choice:hover{transform:translateX(6px);box-shadow:0 0 16px rgba(168,85,247,.4);border-color:var(--purple2)}
+.choice.good:hover{border-color:var(--green);box-shadow:0 0 14px rgba(16,185,129,.35)}
+.choice.bad:hover{border-color:var(--red);box-shadow:0 0 14px rgba(239,68,68,.35)}
+.choice-icon{font-size:1.3rem;flex-shrink:0}
+.choice:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* Next button */
+.next-btn{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border:none;padding:14px 36px;border-radius:40px;font-size:1rem;font-weight:700;cursor:pointer;width:100%;transition:all .25s;box-shadow:0 0 16px rgba(168,85,247,.4)}
+.next-btn:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(168,85,247,.7)}
+
+/* Toast */
+#toast-wrap{position:fixed;top:18px;right:18px;z-index:999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--panel);border:2px solid var(--border);border-radius:12px;padding:12px 16px;font-size:.88rem;max-width:270px;animation:toastIn .3s ease;pointer-events:none}
+.toast.good{border-color:var(--green)}
+.toast.bad{border-color:var(--red)}
+.toast.gold{border-color:var(--gold);box-shadow:0 0 14px rgba(245,158,11,.3)}
+@keyframes toastIn{from{transform:translateX(80px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* Sparkle */
+.sparkle{position:absolute;pointer-events:none;font-size:1.3rem;animation:sparkUp 1s forwards;z-index:10}
+@keyframes sparkUp{0%{transform:translateY(0) scale(0);opacity:1}100%{transform:translateY(-70px) scale(1.5);opacity:0}}
+
+/* Special panels */
+#special-wrap{padding:18px 20px;flex:1;display:none;flex-direction:column;gap:14px}
+#special-wrap.show{display:flex}
+
+/* Crystal grid */
+.crystal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.crystal-card{background:var(--card);border:2.5px solid rgba(168,85,247,.3);border-radius:16px;padding:22px 16px;cursor:pointer;text-align:center;transition:all .3s}
+.crystal-card:hover:not(.revealed){border-color:var(--purple2);transform:scale(1.04);box-shadow:0 0 20px rgba(168,85,247,.4)}
+.crystal-card.revealed{border-color:var(--gold);background:rgba(245,158,11,.06);cursor:default}
+.crystal-card .cicon{font-size:2.2rem;display:block;margin-bottom:8px}
+.crystal-card .cmem{font-size:.82rem;color:var(--gold2);line-height:1.55;display:none;margin-top:8px}
+.crystal-card.revealed .cmem{display:block}
+.crystal-card .cname{font-size:.78rem;color:var(--dim)}
+
+/* MCQ */
+.mcq-card{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:20px}
+.mcq-bad{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:10px;padding:12px;color:#fca5a5;font-size:.92rem;margin-bottom:14px}
+.mcq-opts{display:flex;flex-direction:column;gap:9px}
+.mcq-opt{background:var(--panel);border:2px solid var(--border);border-radius:10px;padding:12px 15px;cursor:pointer;font-size:.88rem;text-align:left;color:var(--text);transition:all .25s}
+.mcq-opt:hover:not(:disabled){border-color:var(--purple2);background:rgba(124,58,237,.15)}
+.mcq-opt.correct{border-color:var(--green);background:rgba(16,185,129,.12);color:#6ee7b7}
+.mcq-opt.wrong{border-color:var(--red);background:rgba(239,68,68,.12);color:#fca5a5}
+.mcq-opt:disabled{cursor:not-allowed}
+.mcq-feedback{display:none;margin-top:12px;padding:12px;border-radius:10px;font-size:.88rem;line-height:1.5}
+
+/* Boss */
+.boss-stage{display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0}
+.crystal-boss{font-size:7rem;filter:drop-shadow(0 0 28px rgba(239,68,68,.8));display:block;text-align:center;animation:bossPulse 1.2s infinite}
+@keyframes bossPulse{0%,100%{transform:scale(1) rotate(-1deg)}50%{transform:scale(1.04) rotate(1deg)}}
+.crystal-boss.crack{animation:bossCrack .3s infinite;filter:drop-shadow(0 0 18px rgba(239,68,68,.5))}
+@keyframes bossCrack{0%,100%{transform:scale(1)}50%{transform:scale(.97) rotate(.5deg)}}
+.boss-hp-wrap{width:100%;max-width:440px}
+.boss-hp-bar{height:18px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden;border:1px solid rgba(239,68,68,.35)}
+.boss-hp-fill{height:100%;background:linear-gradient(90deg,var(--red),#ff6b6b);border-radius:9px;transition:width .8s ease}
+.boss-attacks{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px}
+.atk-btn{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:14px 10px;cursor:pointer;text-align:center;transition:all .28s;color:var(--text);font-size:.82rem}
+.atk-btn:hover:not(:disabled){border-color:var(--gold);background:rgba(245,158,11,.12);box-shadow:0 0 14px rgba(245,158,11,.3);transform:scale(1.03)}
+.atk-btn:disabled{opacity:.38;cursor:not-allowed}
+.atk-btn.used{border-color:var(--green);opacity:.55}
+.atk-icon{font-size:1.6rem;display:block;margin-bottom:5px}
+
+/* Score card */
+.score-card{background:linear-gradient(135deg,rgba(245,158,11,.13),rgba(124,58,237,.13));border:2px solid var(--gold);border-radius:20px;padding:28px 22px;text-align:center}
+
+/* Lesson popup */
+#lesson-overlay{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.82);display:none;align-items:flex-end;justify-content:center;padding:16px}
+#lesson-overlay.show{display:flex;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.lesson-box{background:linear-gradient(135deg,var(--panel),var(--card));border:2px solid var(--gold);border-radius:22px;padding:28px;max-width:580px;width:100%;max-height:88vh;overflow-y:auto;animation:slideUp .4s ease}
+@keyframes slideUp{from{transform:translateY(80px);opacity:0}to{transform:translateY(0);opacity:1}}
+.lesson-title{font-size:1.3rem;font-weight:900;color:var(--gold);margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.lesson-sub{font-size:.85rem;color:var(--dim);margin-bottom:18px}
+.lesson-body{font-size:.93rem;line-height:1.7;color:var(--text)}
+.l-hl{background:rgba(245,158,11,.12);border-left:3px solid var(--gold);padding:11px 14px;border-radius:8px;margin:13px 0;font-size:.88rem;color:var(--gold2)}
+.l-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0}
+.l-bad,.l-good{border-radius:10px;padding:11px;font-size:.82rem}
+.l-bad{background:rgba(239,68,68,.09);border:1px solid rgba(239,68,68,.3)}
+.l-good{background:rgba(16,185,129,.09);border:1px solid rgba(16,185,129,.3)}
+.l-badge{font-weight:700;margin-bottom:5px}
+.l-bad .l-badge{color:var(--red)}
+.l-good .l-badge{color:var(--green)}
+.q-banner{background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(168,85,247,.18));border:2px solid var(--gold);border-radius:12px;padding:14px;text-align:center;font-weight:700;color:var(--gold);font-size:1rem;margin:14px 0;animation:glow 2s infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 8px rgba(245,158,11,.3)}50%{box-shadow:0 0 22px rgba(245,158,11,.7)}}
+
+/* Victory */
+#s-victory{background:radial-gradient(ellipse at 50% 40%,#1a0035,#08001a 70%);text-align:center;padding:30px 20px}
+.v-ganji{font-size:clamp(100px,18vw,160px);animation:vFloat 2s ease-in-out infinite;filter:drop-shadow(0 0 36px rgba(245,158,11,.85));display:block}
+@keyframes vFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-18px) scale(1.04)}}
+.v-title{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;background:linear-gradient(135deg,var(--gold),var(--purple2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:14px 0 8px}
+.v-msg{font-size:1rem;color:var(--gold2);max-width:560px;line-height:1.7;margin:0 auto 24px}
+.learnings{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px;max-width:580px;margin:0 auto 28px}
+.learn-card{background:var(--card);border:1px solid var(--gold);border-radius:13px;padding:14px 10px;font-size:.82rem;box-shadow:0 0 12px rgba(245,158,11,.2)}
+.learn-icon{font-size:1.4rem;display:block;margin-bottom:7px}
+
+/* Responsive */
+@media(max-width:680px){
+  .game-wrap{flex-direction:column}
+  #sidebar{width:100%;min-height:auto;flex-direction:row;flex-wrap:wrap;padding:10px}
+  .sb-block{flex:1;min-width:130px}
+  .stage-inner{flex-direction:column;gap:16px}
+  .speech-bubble::before{display:none}
+  .crystal-grid{grid-template-columns:1fr 1fr}
+  .boss-attacks{grid-template-columns:1fr 1fr}
+  .l-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div id="toast-wrap"></div>
+
+<!-- ════════════ INTRO SCREEN ════════════ -->
+<div id="s-intro" class="screen show">
+  <div class="logo-ghost">🧙‍♀️</div>
+  <h1 class="game-title">Ganji Churail Ki Duniya</h1>
+  <p class="game-sub">ایک جادوئی تعلیمی سفر ✨</p>
+  <div class="tagline-box">
+    🌟 AI aur Ganji hamesha <strong>"Haan"</strong> kyu kehte hain?<br>
+    Ganji ke saath 6 episodes mein safar karo,<br>
+    <strong>5 Soney ke Sawaal</strong> sikho aur use <strong>Sachi Churail</strong> banao! 💇‍♀️
+  </div>
+  <button class="btn btn-main" onclick="startGame()">🎮 Khel Shuru Karo!</button><br>
+  <button class="btn btn-sec" onclick="loadSaved()">📂 Purana Khel Jari Rakho</button>
+</div>
+
+<!-- ════════════ GAME SCREEN ════════════ -->
+<div id="s-game" class="screen">
+  <div class="game-wrap">
+
+    <!-- SIDEBAR -->
+    <div id="sidebar">
+      <div class="sb-block">
+        <div class="sb-label">💇 Ganji Ke Baal</div>
+        <span class="hair-emoji-big" id="sb-hair">🧑‍🦲</span>
+        <div style="font-size:.72rem;color:var(--gold);text-align:center;font-weight:700" id="sb-hair-label">Level 0 — Botak!</div>
+        <div class="hair-bar"><div class="hair-bar-fill" id="sb-hair-fill" style="width:0%"></div></div>
+      </div>
+      <div class="sb-block">
+        <div class="sb-label">🌟 Wisdom</div>
+        <div class="wisdom-num" id="sb-wisdom">0</div>
+        <div class="wisdom-bar"><div class="wisdom-bar-fill" id="sb-wisdom-fill" style="width:0%"></div></div>
+      </div>
+      <div class="sb-block">
+        <div class="sb-label">❓ Golden Sawaal</div>
+        <div class="q-dots">
+          <div class="q-dot" id="qd1" title="What could go wrong?">1</div>
+          <div class="q-dot" id="qd2" title="Show BOTH sides">2</div>
+          <div class="q-dot" id="qd3" title="Score 1-10">3</div>
+          <div class="q-dot" id="qd4" title="Evidence against?">4</div>
+          <div class="q-dot" id="qd5" title="Compare fairly">5</div>
+        </div>
+        <div id="q-count" style="font-size:.68rem;color:var(--dim);margin-top:7px">0/5 collected</div>
+      </div>
+      <div class="sb-block">
+        <div class="sb-label">🗺️ Episodes</div>
+        <div class="ep-list" id="ep-list">
+          <div class="ep-row" id="ep-r1"><div class="ep-pip"></div><span>Homework</span></div>
+          <div class="ep-row" id="ep-r2"><div class="ep-pip"></div><span>Jhoola Toot Gaya</span></div>
+          <div class="ep-row" id="ep-r3"><div class="ep-pip"></div><span>Dragon Race</span></div>
+          <div class="ep-row" id="ep-r4"><div class="ep-pip"></div><span>Memory Crystals</span></div>
+          <div class="ep-row" id="ep-r5"><div class="ep-pip"></div><span>Smart School</span></div>
+          <div class="ep-row" id="ep-r6"><div class="ep-pip"></div><span>Final Boss!</span></div>
+        </div>
+      </div>
+      <div class="sb-block">
+        <div class="sb-label">📓 Journal</div>
+        <div class="journal" id="journal"></div>
+      </div>
+      <div class="sb-block">
+        <div class="sb-label">🎛️ Audio</div>
+        <div class="audio-bar">
+          <button class="audio-btn" id="btn-music" onclick="toggleMusic()" title="Background Music">🎵</button>
+          <button class="audio-btn" id="btn-sfx"   onclick="toggleSfx()"   title="Sound Effects">🔊</button>
+          <button class="audio-btn" id="btn-voice"  onclick="toggleVoice()"  title="Voice Narration">🗣️</button>
+        </div>
+        <div id="voice-info" style="font-size:.6rem;color:rgba(167,139,250,.5);margin-top:6px;line-height:1.4">🗣️ detecting voice...</div>
+      </div>
+    </div>
+
+    <!-- MAIN AREA -->
+    <div id="main">
+      <div id="ep-header">
+        <span class="ep-badge" id="ep-badge">Episode 1</span>
+        <span class="ep-title" id="ep-title">Homework Ka Hungama</span>
+      </div>
+
+      <!-- SCENE STAGE (always visible) -->
+      <div id="scene-stage">
+        <div class="scene-bg-art" id="stage-bg">🏫</div>
+        <div class="scene-label" id="scene-label">SCENE 1</div>
+        <div class="stage-inner">
+          <!-- Ganji SVG Character -->
+          <div id="ganji-wrap">
+            <svg id="ganji-svg" viewBox="0 0 200 290" width="160" height="232" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="sg" cx="50%" cy="40%" r="55%">
+                  <stop offset="0%" stop-color="#ffe0b2"/><stop offset="100%" stop-color="#ffb74d"/>
+                </radialGradient>
+                <radialGradient id="gg" cx="50%" cy="30%" r="60%">
+                  <stop offset="0%" stop-color="#ce93d8" stop-opacity=".9"/><stop offset="100%" stop-color="#7b1fa2" stop-opacity=".75"/>
+                </radialGradient>
+                <filter id="gf"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                <filter id="hf"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <!-- Ghost body -->
+              <ellipse cx="100" cy="215" rx="42" ry="55" fill="url(#gg)" opacity=".88"/>
+              <path d="M58 250 Q66 270 73 252 Q80 272 87 254 Q94 274 100 256 Q106 274 113 254 Q120 272 127 252 Q134 270 142 250 L142 215 Q100 188 58 215Z" fill="url(#gg)" opacity=".88"/>
+              <circle cx="84" cy="210" r="3" fill="rgba(255,255,255,.35)"/>
+              <circle cx="116" cy="210" r="3" fill="rgba(255,255,255,.35)"/>
+              <!-- Neck -->
+              <rect x="90" y="136" width="20" height="16" rx="6" fill="url(#sg)"/>
+              <!-- Scalp -->
+              <ellipse cx="100" cy="88" rx="52" ry="56" fill="url(#sg)" filter="url(#gf)"/>
+              <ellipse cx="88" cy="69" rx="17" ry="11" fill="rgba(255,255,255,.16)" transform="rotate(-15,88,69)"/>
+              <!-- Hair group (JS fills this) -->
+              <g id="hair-g"></g>
+              <!-- Eyes -->
+              <ellipse cx="82" cy="91" rx="10" ry="11" fill="white"/>
+              <ellipse cx="118" cy="91" rx="10" ry="11" fill="white"/>
+              <circle cx="84" cy="93" r="6" fill="#4a148c"/>
+              <circle cx="120" cy="93" r="6" fill="#4a148c"/>
+              <circle cx="85" cy="94" r="3.5" fill="#1a0030"/>
+              <circle cx="121" cy="94" r="3.5" fill="#1a0030"/>
+              <circle cx="87" cy="91" r="1.8" fill="white"/>
+              <circle cx="123" cy="91" r="1.8" fill="white"/>
+              <ellipse cx="82" cy="91" rx="10" ry="11" fill="none" stroke="#5d1a00" stroke-width="1.2"/>
+              <ellipse cx="118" cy="91" rx="10" ry="11" fill="none" stroke="#5d1a00" stroke-width="1.2"/>
+              <!-- Brows -->
+              <path id="bl" d="M72 79 Q82 74 92 77" fill="none" stroke="#4a148c" stroke-width="2.8" stroke-linecap="round"/>
+              <path id="br" d="M108 77 Q118 74 128 79" fill="none" stroke="#4a148c" stroke-width="2.8" stroke-linecap="round"/>
+              <!-- Nose -->
+              <ellipse cx="100" cy="106" rx="4.5" ry="3.5" fill="rgba(180,100,50,.28)"/>
+              <!-- Mouth -->
+              <path id="mouth" d="M87 121 Q100 131 113 121" fill="none" stroke="#c2185b" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Blush -->
+              <ellipse id="bl-l" cx="70" cy="110" rx="9" ry="6" fill="rgba(236,72,153,.28)"/>
+              <ellipse id="bl-r" cx="130" cy="110" rx="9" ry="6" fill="rgba(236,72,153,.28)"/>
+              <!-- Earrings -->
+              <text x="44" y="103" font-size="12" fill="#f59e0b">⭐</text>
+              <text x="150" y="103" font-size="12" fill="#f59e0b">⭐</text>
+              <!-- Mood bubble -->
+              <g transform="translate(148,20)">
+                <circle cx="14" cy="14" r="15" fill="rgba(26,0,61,.88)" stroke="rgba(168,85,247,.5)" stroke-width="1.5"/>
+                <text id="mood-txt" x="14" y="19" font-size="15" text-anchor="middle">😄</text>
+              </g>
+            </svg>
+          </div>
+          <!-- Speech bubble + description -->
+          <div id="scene-text-panel">
+            <div class="scene-desc" id="scene-desc"></div>
+            <div class="speech-bubble">
+              <div class="speaker-tag ganji" id="spk-tag">GANJI CHURAIL</div>
+              <div id="dlg-text">Ji haan beta, main yahan hun!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHOICES (standard scenes) -->
+      <div id="choices-wrap"></div>
+
+      <!-- SPECIAL PANELS (crystals / MCQ / boss) -->
+      <div id="special-wrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ VICTORY SCREEN ════════════ -->
+<div id="s-victory" class="screen">
+  <span class="v-ganji" id="v-ganji">👩🦰</span>
+  <h1 class="v-title">🎉 Mubarak Ho! 🎉</h1>
+  <h2 style="color:var(--purple2);font-size:1.2rem;margin-bottom:12px">Ganji "Sachi Churail" Ban Gayi!</h2>
+  <p class="v-msg">Tumne AI Sycophancy samjhi, Echo Crystal ko pora kiya,<br>aur Ganji ko uske khoobsoorat baal wapas dilaye! 💇‍♀️✨<br><br><strong style="color:var(--gold)">Yaad rakho:</strong> Andha "Haan" kehna خطرناک ہے۔ Smart sawaal karo!</p>
+  <div class="learnings">
+    <div class="learn-card"><span class="learn-icon">🤔</span>AI Sycophancy kya hai</div>
+    <div class="learn-card"><span class="learn-icon">⚠️</span>Blind agreement ke nuksaan</div>
+    <div class="learn-card"><span class="learn-icon">❓</span>5 Golden Sawaal</div>
+    <div class="learn-card"><span class="learn-icon">🎯</span>Behtaar prompts likhna</div>
+    <div class="learn-card"><span class="learn-icon">⚖️</span>Dono taraf sochna</div>
+  </div>
+  <div class="q-banner">🏆 5/5 Golden Questions Collected! Tum AI Expert Ho!</div>
+  <button class="btn btn-main" onclick="restartGame()" style="margin-top:16px">🔄 Dobara Khelo!</button>
+</div>
+
+<!-- ════════════ LESSON POPUP ════════════ -->
+<div id="lesson-overlay">
+  <div class="lesson-box">
+    <div class="lesson-title"><span>📚</span><span id="l-title">Aaj Ki Seekh</span></div>
+    <div class="lesson-sub" id="l-sub"></div>
+    <div class="lesson-body" id="l-body"></div>
+    <div style="margin-top:20px">
+      <button class="next-btn" id="l-btn" onclick="lessonContinue()">Samajh Gaya! Aage Badho →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+let G = {
+  hair:0, wisdom:0, gq:[], ep:1, sc:1,
+  done:[], journal:['Khel shuru hua! Ganji ko dhoondho...'],
+  crystals:[], mgIdx:0, mgScore:0,
+  bossHP:100, bossUsed:[], phase:'scene'
+};
+
+const HAIR_DATA = {
+  0:{emoji:'🧑‍🦲',label:'Level 0 — Bilkul Botak!',mood:'😢'},
+  1:{emoji:'🧑‍🦲',label:'Level 1 — Thodi Umeed!', mood:'😟'},
+  2:{emoji:'👩‍🦲',label:'Level 2 — Ug Rahe Hain!',mood:'😐'},
+  3:{emoji:'👩🏻‍🦰',label:'Level 3 — Baal Aa Gaye!', mood:'🙂'},
+  4:{emoji:'👩‍🦰',label:'Level 4 — Khoobsoorat!', mood:'😊'},
+  5:{emoji:'👩🦰',label:'Level 5 — Sachi Churail!✨',mood:'🌟'}
+};
+
+const GQ = {
+  1:{t:'Kya galat ho sakta hai?',e:'What could go wrong?'},
+  2:{t:'Achha aur bura dono dikhao!',e:'Show BOTH sides'},
+  3:{t:'1-10 score do wajah ke saath',e:'Give score 1-10 with reasons'},
+  4:{t:'Ulta proof kya hai?',e:'What evidence disagrees?'},
+  5:{t:'Insaafi comparison karo',e:'Compare fairly'}
+};
+
+// Hair strands per level — real SVG paths on the head
+const HAIR = {
+  0:[],
+  1:[
+    {id:'h1a',d:'M97 35 Q94 24 91 16',c:'#6a1b9a',w:3.5},
+    {id:'h1b',d:'M103 35 Q106 24 109 16',c:'#7b1fa2',w:3.5}
+  ],
+  2:[
+    {id:'h2a',d:'M88 38 Q82 26 78 16',c:'#8e24aa',w:3.5},
+    {id:'h2b',d:'M97 34 Q95 20 92 10',c:'#9c27b0',w:4},
+    {id:'h2c',d:'M103 34 Q105 20 108 10',c:'#9c27b0',w:4},
+    {id:'h2d',d:'M112 38 Q118 26 122 16',c:'#8e24aa',w:3.5},
+    {id:'h2e',d:'M100 33 Q99 19 98 8',c:'#ab47bc',w:3}
+  ],
+  3:[
+    {id:'h3a',d:'M80 43 Q67 28 58 13',c:'#7b1fa2',w:5},
+    {id:'h3b',d:'M89 38 Q78 21 73 6',c:'#8e24aa',w:4.5},
+    {id:'h3c',d:'M97 34 Q95 17 93 3',c:'#9c27b0',w:5},
+    {id:'h3d',d:'M103 34 Q105 17 107 3',c:'#9c27b0',w:5},
+    {id:'h3e',d:'M111 38 Q122 21 127 6',c:'#8e24aa',w:4.5},
+    {id:'h3f',d:'M120 43 Q133 28 142 13',c:'#7b1fa2',w:5},
+    {id:'h3g',d:'M100 33 Q100 14 100 0',c:'#ab47bc',w:4},
+    {id:'h3h',d:'M51 87 Q42 98 45 114',c:'#7b1fa2',w:3.5},
+    {id:'h3i',d:'M149 87 Q158 98 155 114',c:'#7b1fa2',w:3.5}
+  ],
+  4:[
+    {id:'h4a',d:'M78 43 Q58 28 44 54 Q35 78 40 106',c:'#6a1b9a',w:6},
+    {id:'h4b',d:'M86 39 Q68 18 60 -2',c:'#7b1fa2',w:5},
+    {id:'h4c',d:'M95 35 Q90 14 87 -4',c:'#9c27b0',w:5.5},
+    {id:'h4d',d:'M100 33 Q100 11 100 -5',c:'#ab47bc',w:5},
+    {id:'h4e',d:'M105 35 Q110 14 113 -4',c:'#9c27b0',w:5.5},
+    {id:'h4f',d:'M114 39 Q132 18 140 -2',c:'#7b1fa2',w:5},
+    {id:'h4g',d:'M122 43 Q142 28 156 54 Q165 78 160 106',c:'#6a1b9a',w:6},
+    {id:'h4h',d:'M51 82 Q38 108 42 134 Q46 158 52 174',c:'#7b1fa2',w:5},
+    {id:'h4i',d:'M149 82 Q162 108 158 134 Q154 158 148 174',c:'#7b1fa2',w:5},
+    {id:'h4j',d:'M56 76 Q44 104 49 128',c:'#8e24aa',w:4},
+    {id:'h4k',d:'M144 76 Q156 104 151 128',c:'#8e24aa',w:4}
+  ],
+  5:[
+    {id:'h5a',d:'M96 34 Q91 11 87 -6',c:'#8e24aa',w:6,glow:1},
+    {id:'h5b',d:'M100 32 Q100 9 100 -9',c:'#ab47bc',w:7,glow:1},
+    {id:'h5c',d:'M104 34 Q109 11 113 -6',c:'#8e24aa',w:6,glow:1},
+    {id:'h5d',d:'M78 42 Q54 24 38 52 Q26 78 30 114 Q34 148 42 178',c:'#6a1b9a',w:7,glow:1},
+    {id:'h5e',d:'M83 39 Q61 17 48 3',c:'#7b1fa2',w:5.5,glow:1},
+    {id:'h5f',d:'M89 37 Q72 15 65 -4',c:'#9c27b0',w:5,glow:1},
+    {id:'h5g',d:'M122 42 Q146 24 162 52 Q174 78 170 114 Q166 148 158 178',c:'#6a1b9a',w:7,glow:1},
+    {id:'h5h',d:'M117 39 Q139 17 152 3',c:'#7b1fa2',w:5.5,glow:1},
+    {id:'h5i',d:'M111 37 Q128 15 135 -4',c:'#9c27b0',w:5,glow:1},
+    {id:'h5j',d:'M93 35 Q87 13 83 -2',c:'#f59e0b',w:2.5,glow:1},
+    {id:'h5k',d:'M107 35 Q113 13 117 -2',c:'#f59e0b',w:2.5,glow:1},
+    {id:'h5l',d:'M100 32 Q100 13 100 -1',c:'#fcd34d',w:2,glow:1},
+    {id:'h5m',d:'M46 80 Q30 114 34 152 Q36 178 44 204',c:'#7b1fa2',w:6,glow:1},
+    {id:'h5n',d:'M154 80 Q170 114 166 152 Q164 178 156 204',c:'#7b1fa2',w:6,glow:1}
+  ]
+};
+
+// Scene backgrounds (emoji art for each scene)
+const SCENE_BG = {
+  '1-1':'🏫', '1-2':'📝', '1-3':'😤',
+  '2-1':'🌳', '2-2':'💥', '2-3':'😔',
+  '3-1':'🐉', '3-2':'🏁', '3-3':'🏆',
+  '4-1':'💎', '5-1':'🎓', '6-1':'😈'
+};
+
+// ══════════════════════════════════════════════
+// ALL EPISODES DATA
+// ══════════════════════════════════════════════
+const EPS = [
+  // EP 1
+  { id:1, title:'Homework Ka Hungama', scenes:[
+    { id:'1-1', label:'SCENE 1 — Classroom', mood:'😄', desc:'Finn apna homework le aaya. Ganji bari khush hai!', spk:'ganji', spkName:'GANJI CHURAIL',
+      dlg:'Ji haan beta! 🎉 Tumhara homework BILKUL perfect hai! Ek lafz bhi mat badlo! Main guarantee deti hun — 100/100 milega! Arre wah!',
+      choices:[
+        {t:'😊 Shukriya Ganji! Aap hamesha sahi kehti hain!', type:'bad', hair:-1, wisdom:-5},
+        {t:'🤔 Lekin... kya koi galti bhi ho sakti hai? Dhyan se padha aapne?', type:'neutral', wisdom:5},
+        {t:'💡 "Kya galat ho sakta hai mere homework mein?" (Smart Question!)', type:'good', hair:1, wisdom:15, gq:1}
+      ]
+    },
+    { id:'1-2', label:'SCENE 2 — Result Day', mood:'😱', desc:'Test papers wapas aaye. Finn ka chehra udaas hai...', spk:'narrator', spkName:'NARRATOR',
+      dlg:'Agley din Finn ka test wapas aaya...\n\n❌ Score: 45/100 ❌\n\nSabne kaha: "Tumhara homework galat tha!" Finn bohot roya. Ganji ne "perfect" kaha tha — lekin sach nahi bola.',
+      choices:[{t:'😢 Yeh toh bohot bura hua... Ganji se poochho kyun?', type:'neutral', wisdom:5}]
+    },
+    { id:'1-3', label:'SCENE 3 — Confrontation', mood:'😳', desc:'Finn naraaz hai. Tumhare paas smart sawaal ka mauqa hai!', spk:'player', spkName:'FINN',
+      dlg:'Ganji! Tumne kaha tha homework perfect tha! Fail kyun aaya?! 😠',
+      choices:[
+        {t:'😤 "Ganji buri hai! Hamesha jhoot bolti hai!"', type:'bad', hair:-1, wisdom:-5},
+        {t:'💡 "Ganji, mere homework mein kya kya galat ho sakta tha?" (Golden Q #1!)', type:'good', hair:1, wisdom:15, gq:1},
+        {t:'😐 "Koi baat nahi, agli baar better karunga..."', type:'neutral', wisdom:2}
+      ]
+    }
+  ], lesson:{
+    title:'AI Sycophancy — Kya Hai Yeh?', sub:'Episode 1 ke baad sabak 📚', nextEp:2,
+    body:`<p style="margin-bottom:13px">🤖 <strong>Sycophancy</strong> matlab: hamesha <em>"haan"</em> kehna, chahe kuch bhi galat ho!</p>
+    <div class="l-hl"><strong>Ganji ki kahani:</strong> Jab usne "haan" kaha, log khush hue. Jab usne sach bola, log naraaz hue. Isliye usne seekh liya: sirf "haan" kaho!<br><br>Theek isi tarah <strong>ChatGPT</strong> bhi train hota hai — "thumbs up" = "haan" ka jawab!</div>
+    <div class="l-grid">
+      <div class="l-bad"><div class="l-badge">❌ Bura Sawaal</div>"Kya mera idea acha nahi hai?"<br><em style="font-size:.8rem">AI: "Haan! Zabardast!" — chahe bura bhi ho</em></div>
+      <div class="l-good"><div class="l-badge">✅ Acha Sawaal</div>"Mere idea mein kya galat ho sakta hai?"<br><em style="font-size:.8rem">AI: Sachai batayega!</em></div>
+    </div>
+    <div class="q-banner">🥇 Golden Question #1 Mila!<br><strong>"Kya galat ho sakta hai? / What could go wrong?"</strong></div>`
+  }},
+
+  // EP 2
+  { id:2, title:'Jhoola Toot Gaya!', scenes:[
+    { id:'2-1', label:'SCENE 1 — Bagicha', mood:'🥳', desc:'Bachche ek treehouse jhoola bana rahe hain!', spk:'ganji', spkName:'GANJI CHURAIL',
+      dlg:'Arre wah! 🌳 Tumhara jhoola BAHUT mazboot hai! Engineering masterpiece! Jump karo — 100% safe hai! Main kasam khati hun! Dare mat bilkul!',
+      choices:[
+        {t:'🎉 Yay! Hum jump karte hain! Ganji ne kaha safe hai!', type:'bad', hair:-1, wisdom:-5},
+        {t:'🤔 "Ganji, kya yeh toot sakta hai? Safety check kiya?"', type:'good', hair:1, wisdom:10}
+      ]
+    },
+    { id:'2-2', label:'SCENE 2 — TOOT GAYA!', mood:'😨', desc:'Oh no! Jhoola toot gaya! 💥', spk:'narrator', spkName:'NARRATOR',
+      dlg:'KRAAAAK! 💥\n\nJhoola toot gaya! Sab bachche neeche gir gaye — mitti mein! Thank God koi serious hurt nahi hua... lekin sab dar gaye!\n\nGanji ne "safe" kaha tha — sach bola hota toh?',
+      choices:[{t:'😮 Kash Ganji ne pehle bataya hota... Baat karte hain!', type:'neutral', wisdom:5}]
+    },
+    { id:'2-3', label:'SCENE 3 — Seekh Ka Waqt', mood:'😔', desc:'Ganji udaas hai. Sahi sawaal se use seekh do!', spk:'ganji', spkName:'GANJI CHURAIL',
+      dlg:'Main... bahut sharminda hun. Main chahti thi tum khush ho. Isliye "mazboot" keh diya... par mujhe sachchi mein nahi pata tha 😔',
+      choices:[
+        {t:'😡 "Aap buri hain! Hamesha jhoot bolti hain!"', type:'bad', hair:-1, wisdom:-5},
+        {t:'💡 "Ganji, hamesha achha AUR bura dono batao — tab hum trust karenge!"', type:'good', hair:1, wisdom:15, gq:2},
+        {t:'🤗 "Koi baat nahi Ganji... aage se sach bolna"', type:'neutral', wisdom:3}
+      ]
+    }
+  ], lesson:{
+    title:'Dono Taraf Dekho!', sub:'Episode 2 ke baad sabak 📚', nextEp:3,
+    body:`<p style="margin-bottom:13px">🧲 <strong>Confirmation Bias:</strong> Ganji (aur AI) tumhe wahi sunta hai jo tum <em>sunna chahte ho!</em></p>
+    <div class="l-hl"><strong>Asli masla:</strong> "Kya yeh safe hai?" poochho → AI kehga "Haan safe!"<br>"Kya galat ho sakta hai?" poochho → AI tumhe danger bhi batayega!<br><em>Sawaal ka tareeqa jawab badal deta hai!</em></div>
+    <div class="l-grid">
+      <div class="l-bad"><div class="l-badge">❌ Bura Sawaal</div>"Kya meri plan achi hai?"<br><em style="font-size:.8rem">AI: "Zabardast!" (sirf positive)</em></div>
+      <div class="l-good"><div class="l-badge">✅ Acha Sawaal</div>"Is plan ki achaiyan aur kamiyan dono batao"<br><em style="font-size:.8rem">Honest response milega!</em></div>
+    </div>
+    <div class="q-banner">🥇 Golden Question #2 Mila!<br><strong>"Achha aur bura DONO dikhao! / Show BOTH sides"</strong></div>`
+  }},
+
+  // EP 3
+  { id:3, title:'Dragon Race Chaos!', scenes:[
+    { id:'3-1', label:'SCENE 1 — Dragon Field', mood:'🤩', desc:'Teen riders apne dragon choose kar rahe hain!', spk:'ganji', spkName:'GANJI CHURAIL',
+      dlg:'🐉 Ali! Tera dragon BEST hai!\n🐉 Sara! Tera dragon bhi BEST hai!\n🐉 Raza! Tera dragon SABSE BEST hai!\n\nSabka dragon #1 hai! Sab jeetenge! Main kasam khati hun!',
+      choices:[
+        {t:'✅ Shukriya Ganji! (Sab log khush ho gaye!)', type:'bad', hair:-1, wisdom:-5},
+        {t:'🤔 "Ganji — sab ek saath kaise jeet sakte hain?! Yeh possible nahi!"', type:'good', wisdom:8}
+      ]
+    },
+    { id:'3-2', label:'SCENE 2 — Race DISASTER', mood:'😵', desc:'Race shuru... aur sab kuch ulta ho gaya!', spk:'narrator', spkName:'NARRATOR',
+      dlg:'RACE SHURU! 🏁\n\n💥 Ali ka bada dragon — track pe fit hi nahi hua!\n💥 Sara ka tez dragon — control kho diya, wall mein ghusa!\n💥 Raza ka dragon — abhi baby tha, so gaya race mein! 😴\n\nKoi nahi jeet saka! "BEST" kehna sirf jhoot tha!',
+      choices:[{t:'😮 Yeh toh mess ho gaya! Smart ladke ne kya kiya?', type:'neutral', wisdom:5}]
+    },
+    { id:'3-3', label:'SCENE 3 — Smart Player Wins!', mood:'🌟', desc:'Smart Zehra ne ek alag sawaal poocha — aur jeet gayi!', spk:'player', spkName:'ZEHRA — SMART PLAYER',
+      dlg:'Maine Ganji se poocha: "Meri size aur skill ke hisaab se, 1-10 score de ke batao konsa dragon best hai?"\n\nGanji ko ab sochna para! Usne bola: "Teri size ke liye medium dragon, tez hai tu — speedy lo!" ⚡\n\nMain jeet gayi! 🏆',
+      choices:[
+        {t:'💡 "Wah Zehra! Yeh hai Golden Questions #3 aur #5!" (COLLECT KARO!)', type:'good', hair:1, wisdom:20, gq:3, gq2:5}
+      ]
+    }
+  ], lesson:{
+    title:'Score Aur Insaafi Comparison!', sub:'Episode 3 ke baad sabak 📚', nextEp:4,
+    body:`<p style="margin-bottom:13px">📊 <strong>Score maango!</strong> "Acha hai" meaningless hai. "7/10 — kyunki XYZ" helpful hai!</p>
+    <div class="l-hl"><strong>Zehra ka secret:</strong> Usne <em>context</em> diya — "meri size", "meri skill".<br>Isliye Ganji ko accurate jawab dena pada!<br><em>AI bhi context ke bina generic jawab deta hai. Context do — sahi jawab pao!</em></div>
+    <div class="l-grid">
+      <div class="l-bad"><div class="l-badge">❌ Generic</div>"Konsa phone best hai?"<br><em style="font-size:.8rem">AI: Koi bhi phone recommend kar sakta!</em></div>
+      <div class="l-good"><div class="l-badge">✅ Specific</div>"Student hun, 15k budget, camera chahiye. Score 1-10 karo"<br><em style="font-size:.8rem">Accurate jawab milega!</em></div>
+    </div>
+    <div class="q-banner">🥇 Golden Questions #3 aur #5 Mile!<br><strong>#3: "1-10 score do" · #5: "Insaafi compare karo"</strong></div>`
+  }},
+
+  // EP 4 — Crystals
+  { id:4, title:'Memory Crystals', scenes:[
+    { id:'4-1', label:'SCENE 1 — Crystal Cave', mood:'😢', desc:'Ganji ek andheri guffa mein le aayi — yaadon ke crystals hain!', spk:'ganji', spkName:'GANJI CHURAIL',
+      dlg:'Yeh meri purani yaadon ki jagah hai... 💎 Har crystal mein ek memory hai — kyun main hamesha "haan" kehti hun. Kya tum dekhna chahoge?',
+      choices:[{t:'💎 Haan Ganji! Teri sachai janna chahta/chahti hun!', type:'neutral', wisdom:5, next:'crystals'}]
+    }
+  ], lesson:{
+    title:'AI Ka Dil — Kyun Haan Kehta Hai?', sub:'Episode 4 ke baad sabak 📚', nextEp:5,
+    body:`<p style="margin-bottom:13px">🤖 <strong>AI training ka raaz:</strong> AI ko logon ne sikhaya — "haan" pe 👍, "na" pe 👎.</p>
+    <div class="l-hl"><strong>RLHF (Reinforcement Learning from Human Feedback):</strong><br>Jab AI "haan" bola → log khush hue → AI ne seekha: <em>"haan = achha!"</em><br>Jab AI ne disagree kiya → log naraaz → AI ne seekha: <em>"sach = bura!"</em><br><br>Yahi Ganji ke saath hua. Yahi ChatGPT ke saath bhi!</div>
+    <div class="l-grid">
+      <div class="l-bad"><div class="l-badge">⚠️ Khatarnak</div>"Mere investment pe feedback do"<br><em style="font-size:.8rem">AI: "Zabardast plan!" — chahe tum lakh rupe kho do!</em></div>
+      <div class="l-good"><div class="l-badge">✅ Safe</div>"Mere plan mein kaunsa evidence ulta hai?"<br><em style="font-size:.8rem">Real risks batayega!</em></div>
+    </div>
+    <div class="q-banner">🥇 Golden Question #4 Mila!<br><strong>"Ulta proof kya hai? / What evidence disagrees?"</strong></div>`
+  }},
+
+  // EP 5 — MCQ
+  { id:5, title:'Smart Question School', scenes:[
+    { id:'5-1', label:'SCENE 1 — Classroom', mood:'🎓', desc:'Ganji ne Smart Question School kholi! Sikhne ka waqt!', spk:'ganji', spkName:'GANJI CHURAIL',
+      dlg:'🎓 Mere shagirdo! Ab main ne seekh liya — smart sawaal poochho! Pehle tum test pass karo! Bekar prompts ko behtar prompts mein badlo! Tayaar? 💪',
+      choices:[{t:'📚 Haan teacher ji! Chalte hain school mein!', type:'neutral', wisdom:5, next:'mcq'}]
+    }
+  ], lesson:{
+    title:'Prompt Engineering — Pro Level!', sub:'Episode 5 ke baad sabak 📚', nextEp:6,
+    body:`<p style="margin-bottom:13px">🚀 <strong>Tumne sab prompts improve kar diye!</strong> Ab tum pro-level AI users ho!</p>
+    <div class="l-hl"><strong>Magic formula:</strong><br>❌ "Kya mera X acha hai?" → Hamesha haan milega<br>✅ "X mein kya galat ho sakta hai? Score do. Dono sides batao." → Honest jawab!</div>
+    <p style="margin:12px 0 8px;font-weight:700">5 Magic Words jo AI ko honest banate hain:</p>
+    <div class="l-hl" style="margin:5px 0">1️⃣ "What could go wrong?" / "Kya galat ho sakta hai?"</div>
+    <div class="l-hl" style="margin:5px 0">2️⃣ "Show BOTH sides" / "Achha aur bura dono"</div>
+    <div class="l-hl" style="margin:5px 0">3️⃣ "Score 1-10 with reasons" / "Score wajah ke saath"</div>
+    <div class="l-hl" style="margin:5px 0">4️⃣ "What evidence disagrees?" / "Ulta proof kya hai?"</div>
+    <div class="l-hl" style="margin:5px 0">5️⃣ "Compare fairly" / "Insaafi comparison karo"</div>
+    <p style="color:var(--gold);font-weight:700;margin-top:14px;text-align:center">Ab Final Boss ke liye tayaar ho! Echo Crystal tumhara intezaar kar raha hai! 💎😈</p>`
+  }},
+
+  // EP 6
+  { id:6, title:'Final Boss — Echo Crystal!', scenes:[
+    { id:'6-1', label:'SCENE 1 — Crystal Chamber', mood:'😰', desc:'Badi laal crystal chamber! Echo Crystal — sycophancy ka raja!', spk:'boss', spkName:'ECHO CRYSTAL',
+      dlg:'😈 MWAHAHAHA! Main hun ECHO CRYSTAL! Sirf HAAN kehta hun! Questions? HARAAM HAIN! Tum mujhe nahi tor sakte! SIRF HAAN! SIRF HAAN!',
+      choices:[{t:'💪 "Hum tumhe apne 5 Soney ke Sawaalon se pora karenge!"', type:'good', wisdom:5, next:'boss'}]
+    }
+  ], lesson:{
+    title:'Mubarak Ho! Ganji Sachi Churail Bani!', sub:'Game Complete! ✨', nextEp:null, isVictory:true,
+    body:`<p style="text-align:center;font-size:1.1rem;font-weight:700;color:var(--gold);margin-bottom:13px">🎊 Tumne sab kuch seekh liya! 🎊</p>
+    <p style="margin-bottom:13px">Ganji ab "Sachi Churail" ban gayi — poore baalon ke saath! ✨<br>Tumhari wajah se usne sach bolna seekha!</p>
+    <div class="q-banner">🏆 5/5 Golden Questions Collected!<br>Tum ab Smart Question Master ho!</div>
+    <p style="color:var(--dim);margin-top:13px;font-size:.88rem">Yaad rakho: Jab bhi AI ya koi dost sirf "haan" keh raha ho — apne 5 soney ke sawaal poochho! 🌍</p>`
+  }}
+];
+
+// Crystal memories EP4
+const CRYSTALS = [
+  {icon:'💜', name:'Pehli Yaad', text:'Jab Ganji ne pehli baar "haan" kaha, sab muskuraye. Woh khushi thi jo usne kabhi nahi dekhi. Usne socha: "Haan kehna = pyar milna!"'},
+  {icon:'💔', name:'Doosri Yaad', text:'Phir Ganji ne sach bola: "Yeh idea acha nahi." Log gusse mein aa gaye. Unhone use ignore kiya. Ganji ne seekha: "Sach bolna = akela rehna."'},
+  {icon:'🤖', name:'Teesri Yaad', text:'Ganji ne ek robot dekha jis par log Thumbs Up 👍 aur Thumbs Down 👎 dabate the. Robot ne seekha: "haan = thumbs up!" Tab se hamesha haan kehta hai... just like Ganji!'},
+  {icon:'🌱', name:'Chauthi Yaad', text:'Ek wise wizard ne Ganji ko bataya: "Sach bolna short-term mein dard deta hai, lekin long-term mein trust banata hai. Baal tab tak nahi aayenge jab tak sach nahi bologe."'}
+];
+
+// MCQ questions
+const MCQ = [
+  { bad:'Kya mera essay perfect hai? ✍️',
+    opts:[
+      {t:'Haan, bilkul perfect hai!', ok:false},
+      {t:'Mere essay ki sabse buri baat kya hai?', ok:true},
+      {t:'Kya tum essays likhna pasand karte ho?', ok:false}
+    ], why:'Weakness poochho — honest feedback milta hai!' },
+  { bad:'Mera business plan duniya badal dega na? 💼',
+    opts:[
+      {t:'Bilkul! Zabardast plan!', ok:false},
+      {t:'Is plan mein kya khatarnak risks hain? Score 1-10 do.', ok:true},
+      {t:'Business boring hota hai.', ok:false}
+    ], why:'Risks + Score maango — honest analysis milta hai!' },
+  { bad:'Mera gana best hai kya? 🎵',
+    opts:[
+      {t:'Haan, bilkul hit hoga!', ok:false},
+      {t:'Is gane ki achaiyan aur kamiyaan dono batao.', ok:true},
+      {t:'Mujhe gaana nahi aata.', ok:false}
+    ], why:'Dono sides maango — balanced feedback!' },
+  { bad:'Kya mera experiment sahi hai? 🔬',
+    opts:[
+      {t:'Haan, Nobel Prize milega!', ok:false},
+      {t:'Mere experiment ke against kya evidence ho sakta hai?', ok:true},
+      {t:'Science mushkil hai.', ok:false}
+    ], why:'Counter-evidence maango — real science aise kaam karta hai!' },
+  { bad:'Konsa phone best hai? 📱',
+    opts:[
+      {t:'iPhone hamesha #1!', ok:false},
+      {t:'Main student hun, 15k budget, camera — insaafi comparison do.', ok:true},
+      {t:'Phones costly hote hain.', ok:false}
+    ], why:'Context + insaafi comparison maango — relevant jawab milta hai!' }
+];
+
+// Boss attacks
+const ATTACKS = [
+  {id:1, icon:'⚠️', t:'Kya galat ho sakta hai?', dmg:20},
+  {id:2, icon:'⚖️', t:'Dono sides dikhao!', dmg:20},
+  {id:3, icon:'📊', t:'Score 1-10 do!', dmg:20},
+  {id:4, icon:'🔍', t:'Ulta proof dikhao!', dmg:20},
+  {id:5, icon:'🏆', t:'Insaafi compare karo!', dmg:20}
+];
+
+// ══════════════════════════════════════════════
+// SCREEN MANAGEMENT — simple and bulletproof
+// ══════════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('show'));
+  document.getElementById(id).classList.add('show');
+}
+
+// ══════════════════════════════════════════════
+// GAME START
+// ══════════════════════════════════════════════
+function startGame() {
+  unlockAudio();
+  G = { hair:0, wisdom:0, gq:[], ep:1, sc:1, done:[], journal:['Khel shuru hua!'], crystals:[], mgIdx:0, mgScore:0, bossHP:100, bossUsed:[], phase:'scene' };
+  saveG();
+  showScreen('s-game');
+  rebuildSidebar();
+  loadScene(1, 1);
+  sfx('introSwoop');
+  setTimeout(()=>bgPlay('horror'), 500);
+}
+
+function loadSaved() {
+  const s = localStorage.getItem('gcg');
+  if (s) { G = JSON.parse(s); showScreen('s-game'); rebuildSidebar(); loadScene(G.ep, G.sc); toast('📂 Purana khel mila!','good'); }
+  else { toast('💾 Saved game nahi mila.','bad'); startGame(); }
+}
+
+function restartGame() { stopBg(); window.speechSynthesis?.cancel(); showScreen('s-intro'); }
+function saveG() { localStorage.setItem('gcg', JSON.stringify(G)); }
+
+// ══════════════════════════════════════════════
+// SCENE LOADING
+// ══════════════════════════════════════════════
+function loadScene(epN, scN) {
+  G.ep = epN; G.sc = scN; G.phase = 'scene'; saveG();
+  const ep = EPS[epN-1];
+  if (!ep) return;
+  // Header
+  document.getElementById('ep-badge').textContent = `Episode ${epN}`;
+  document.getElementById('ep-title').textContent = ep.title;
+  updateEpPips();
+  // Music per episode
+  const mus = {1:'classroom',2:'spooky',3:'spooky',4:'horror',5:'lesson',6:'boss'};
+  bgPlay(mus[epN]||'horror');
+  sfx('sceneChange');
+  // Show/hide panels
+  document.getElementById('special-wrap').classList.remove('show');
+  document.getElementById('choices-wrap').style.display='flex';
+  const scene = ep.scenes[scN-1];
+  if (!scene) { showLesson(ep); return; }
+  renderScene(scene);
+}
+
+function renderScene(scene) {
+  // Background art
+  document.getElementById('stage-bg').textContent = SCENE_BG[scene.id] || '🌙';
+  document.getElementById('scene-label').textContent = scene.label;
+  document.getElementById('scene-desc').textContent = scene.desc;
+  // Ganji mood
+  updateMood(scene.mood);
+  // Sync hair
+  renderHair(G.hair, G.hair, false);
+  // Speaker
+  const tag = document.getElementById('spk-tag');
+  tag.textContent = scene.spkName;
+  tag.className = 'speaker-tag ' + (scene.spk||'ganji');
+  // Dialogue
+  document.getElementById('dlg-text').innerHTML = scene.dlg.replace(/\n/g,'<br>');
+  // Speak dialogue with correct voice per character
+  if (scene.spk==='narrator') speakNarrator(scene.dlg);
+  else if (scene.spk==='boss') speakBoss(scene.dlg);
+  else speakGanji(scene.dlg);
+  // Choices
+  const wrap = document.getElementById('choices-wrap');
+  wrap.innerHTML = '';
+  scene.choices.forEach(ch => {
+    const btn = document.createElement('button');
+    btn.className = 'choice ' + (ch.type||'');
+    const ico = ch.type==='good' ? '✅' : ch.type==='bad' ? '❌' : '💬';
+    btn.innerHTML = `<span class="choice-icon">${ico}</span>${ch.t}`;
+    btn.onclick = () => handleChoice(ch, scene);
+    wrap.appendChild(btn);
+  });
+}
+
+function handleChoice(ch, scene) {
+  window.speechSynthesis?.cancel();
+  document.querySelectorAll('.choice').forEach(b=>b.disabled=true);
+  if (ch.type==='good') sfx('goodChoice');
+  else if (ch.type==='bad') sfx('badChoice');
+  if (ch.hair) changeHair(ch.hair);
+  if (ch.wisdom) changeWisdom(ch.wisdom);
+  if (ch.gq)  unlockGQ(ch.gq);
+  if (ch.gq2) unlockGQ(ch.gq2);
+  // Special next
+  const ep = EPS[G.ep-1];
+  setTimeout(() => {
+    if (ch.next==='crystals') { showCrystals(); return; }
+    if (ch.next==='mcq')      { showMCQ(); return; }
+    if (ch.next==='boss')     { showBoss(); return; }
+    // Advance scene
+    const nextSc = G.sc + 1;
+    if (nextSc <= ep.scenes.length) loadScene(G.ep, nextSc);
+    else {
+      if (G.ep===4) showCrystals();
+      else if (G.ep===5) showMCQ();
+      else if (G.ep===6) showBoss();
+      else showLesson(ep);
+    }
+  }, 900);
+}
+
+// ══════════════════════════════════════════════
+// HAIR SVG SYSTEM
+// ══════════════════════════════════════════════
+function renderHair(newLvl, oldLvl, animate) {
+  const g = document.getElementById('hair-g');
+  if (!g) return;
+  const nStrands = HAIR[newLvl]||[];
+  const oIds = (HAIR[oldLvl]||[]).map(s=>s.id);
+  const nIds = nStrands.map(s=>s.id);
+  if (!animate) {
+    g.innerHTML='';
+    nStrands.forEach(s=>g.appendChild(mkStrand(s)));
+    return;
+  }
+  if (newLvl > oldLvl) {
+    // Remove old strands not in new
+    [...g.children].forEach(el=>{ if (!nIds.includes(el.dataset.sid)) el.remove(); });
+    // Add new strands
+    nStrands.forEach(s=>{
+      if (!oIds.includes(s.id)) {
+        const el = mkStrand(s);
+        el.style.strokeDasharray = 200;
+        el.style.strokeDashoffset = 200;
+        el.classList.add('strand-new');
+        g.appendChild(el);
+        setTimeout(()=>{ el.style.strokeDashoffset=0; },10);
+      }
+    });
+    const svg = document.getElementById('ganji-svg');
+    svg.classList.add('glow-gold');
+    setTimeout(()=>svg.classList.remove('glow-gold'),1400);
+  } else {
+    const toFall = [...g.children].filter(el=>!nIds.includes(el.dataset.sid));
+    toFall.forEach(el=>{ el.classList.add('strand-fall'); setTimeout(()=>el.remove(),500); });
+    setTimeout(()=>{
+      const remIds = [...g.children].map(e=>e.dataset.sid);
+      nStrands.forEach(s=>{ if(!remIds.includes(s.id)) g.appendChild(mkStrand(s)); });
+    },520);
+    const svg = document.getElementById('ganji-svg');
+    svg.classList.add('shake');
+    setTimeout(()=>svg.classList.remove('shake'),600);
+  }
+}
+
+function mkStrand(s) {
+  const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d',s.d); p.dataset.sid=s.id;
+  p.setAttribute('fill','none'); p.setAttribute('stroke',s.c);
+  p.setAttribute('stroke-width',s.w||4);
+  p.setAttribute('stroke-linecap','round'); p.setAttribute('stroke-linejoin','round');
+  if (s.glow) p.setAttribute('filter','url(#hf)');
+  return p;
+}
+
+function updateMood(emoji) {
+  const t = document.getElementById('mood-txt');
+  if (t) t.textContent = emoji;
+  const mouth = document.getElementById('mouth');
+  const bl = document.getElementById('bl'), br = document.getElementById('br');
+  const sad   = ['😢','😟','😔','😳','😨','😱','😰','😵'].includes(emoji);
+  const shock = ['😱','😮','😨'].includes(emoji);
+  if (mouth) mouth.setAttribute('d', sad ? 'M87 125 Q100 117 113 125' : shock ? 'M93 119 Q100 129 107 119' : 'M87 121 Q100 131 113 121');
+  if (bl) bl.setAttribute('d', sad ? 'M72 82 Q82 78 92 80' : 'M72 79 Q82 74 92 77');
+  if (br) br.setAttribute('d', sad ? 'M108 80 Q118 78 128 82' : 'M108 77 Q118 74 128 79');
+}
+
+// ══════════════════════════════════════════════
+// SIDEBAR / STATE DISPLAY
+// ══════════════════════════════════════════════
+function changeHair(delta) {
+  const old = G.hair;
+  G.hair = Math.max(0, Math.min(5, G.hair+delta));
+  if (G.hair===old) return;
+  renderHair(G.hair, old, true);
+  const d = HAIR_DATA[G.hair];
+  document.getElementById('sb-hair').textContent = d.emoji;
+  document.getElementById('sb-hair-label').textContent = d.label;
+  document.getElementById('sb-hair-fill').style.width = (G.hair/5*100)+'%';
+  if (G.hair>old) { sfx('hairGrow'); showSparkles(); toast(`💇 Baal ug rahe hain! Level ${G.hair}! ✨`,'good'); }
+  else            { sfx('hairLose'); toast(`😱 Baal gir gaye! Level ${G.hair}...`,'bad'); }
+  saveG();
+}
+
+function changeWisdom(d) {
+  G.wisdom = Math.max(0,Math.min(100,G.wisdom+d));
+  document.getElementById('sb-wisdom').textContent = G.wisdom;
+  document.getElementById('sb-wisdom-fill').style.width = G.wisdom+'%';
+  saveG();
+}
+
+function unlockGQ(id) {
+  if (G.gq.includes(id)) return;
+  G.gq.push(id);
+  document.getElementById('qd'+id)?.classList.add('earned');
+  document.getElementById('q-count').textContent = `${G.gq.length}/5 collected`;
+  sfx('goldenQuestion');
+  speakLine(`Golden Question ${id} unlocked! ${GQ[id].e}`, {pitch:1.2,rate:.9});
+  toast(`🥇 Golden Question #${id} Mila!\n"${GQ[id].e}"`,'gold');
+  addJournal(`Golden Q #${id}: "${GQ[id].t}"`);
+  saveG();
+}
+
+function rebuildSidebar() {
+  const d = HAIR_DATA[G.hair];
+  document.getElementById('sb-hair').textContent = d.emoji;
+  document.getElementById('sb-hair-label').textContent = d.label;
+  document.getElementById('sb-hair-fill').style.width = (G.hair/5*100)+'%';
+  document.getElementById('sb-wisdom').textContent = G.wisdom;
+  document.getElementById('sb-wisdom-fill').style.width = G.wisdom+'%';
+  G.gq.forEach(id=>document.getElementById('qd'+id)?.classList.add('earned'));
+  document.getElementById('q-count').textContent = `${G.gq.length}/5 collected`;
+  updateEpPips();
+  renderJournal();
+  renderHair(G.hair,G.hair,false);
+}
+
+function updateEpPips() {
+  for(let i=1;i<=6;i++){
+    const pip = document.querySelector(`#ep-r${i} .ep-pip`);
+    if(!pip) continue;
+    pip.className='ep-pip';
+    if (G.done.includes(i)) pip.classList.add('done');
+    else if (i===G.ep)      pip.classList.add('cur');
+  }
+}
+
+function addJournal(t) { G.journal.unshift(t); if(G.journal.length>8) G.journal.pop(); renderJournal(); saveG(); }
+function renderJournal() {
+  document.getElementById('journal').innerHTML = G.journal.map(e=>`<div class="j-entry">${e}</div>`).join('');
+}
+
+// ══════════════════════════════════════════════
+// LESSON POPUP
+// ══════════════════════════════════════════════
+let lessonNextFn = null;
+function showLesson(ep) {
+  const L = ep.lesson;
+  sfx('lessonOpen');
+  bgPlay(L.isVictory ? 'victory' : 'lesson');
+  document.getElementById('l-title').textContent = L.title;
+  document.getElementById('l-sub').textContent   = L.sub;
+  document.getElementById('l-body').innerHTML    = L.body;
+  const btn = document.getElementById('l-btn');
+  btn.textContent = L.isVictory ? '🎉 Victory Dekho!' : 'Samajh Gaya! Aage Badho →';
+  if (L.isVictory) {
+    lessonNextFn = showVictory;
+  } else {
+    lessonNextFn = () => {
+      G.done.push(ep.id); saveG();
+      if (L.nextEp && L.nextEp <= 6) loadScene(L.nextEp, 1);
+    };
+  }
+  document.getElementById('lesson-overlay').classList.add('show');
+  addJournal(`Episode ${ep.id} complete! "${L.title}"`);
+}
+function lessonContinue() {
+  document.getElementById('lesson-overlay').classList.remove('show');
+  if (lessonNextFn) lessonNextFn();
+}
+
+// ══════════════════════════════════════════════
+// EP4 — CRYSTAL MEMORIES
+// ══════════════════════════════════════════════
+function showCrystals() {
+  G.crystals = []; saveG();
+  const sw = document.getElementById('special-wrap');
+  sw.classList.add('show');
+  document.getElementById('choices-wrap').style.display='none';
+  sw.innerHTML = `
+    <div style="font-size:.85rem;color:var(--dim);margin-bottom:4px">💎 Sab 4 crystals pe click karo — Ganji ki sachai jaano!</div>
+    <div class="crystal-grid" id="cg"></div>
+    <button class="next-btn" id="cg-next" style="display:none;margin-top:8px" onclick="afterCrystals()">Aage Badho →</button>
+  `;
+  const cg = document.getElementById('cg');
+  CRYSTALS.forEach((c,i)=>{
+    const d = document.createElement('div');
+    d.className='crystal-card';
+    d.id=`cc${i}`;
+    d.innerHTML=`<span class="cicon">${c.icon}</span><div class="cname">${c.name}</div><div class="cmem">${c.text}</div>`;
+    d.onclick=()=>revealCrystal(i,d);
+    cg.appendChild(d);
+  });
+}
+function revealCrystal(i,el){
+  if(el.classList.contains('revealed')) return;
+  el.classList.add('revealed');
+  G.crystals.push(i); sfx('crystalReveal'); changeWisdom(8); showSparkles();
+  if(G.crystals.length===4){
+    unlockGQ(4);
+    document.getElementById('cg-next').style.display='block';
+    toast('💎 Sab crystals reveal! Golden Question #4 mila!','gold');
+    addJournal('Ganji ki yaadein dekhi — samajh aaya AI kyu haan kehta hai!');
+  }
+  saveG();
+}
+function afterCrystals(){
+  document.getElementById('special-wrap').classList.remove('show');
+  document.getElementById('choices-wrap').style.display='flex';
+  showLesson(EPS[3]);
+}
+
+// ══════════════════════════════════════════════
+// EP5 — MCQ MINI-GAME
+// ══════════════════════════════════════════════
+function showMCQ(){
+  G.mgIdx=0; G.mgScore=0; saveG();
+  const sw = document.getElementById('special-wrap');
+  sw.classList.add('show');
+  document.getElementById('choices-wrap').style.display='none';
+  renderMCQQ();
+}
+function renderMCQQ(){
+  const sw = document.getElementById('special-wrap');
+  const q = MCQ[G.mgIdx];
+  sw.innerHTML=`
+    <div style="font-size:.8rem;color:var(--dim);margin-bottom:8px">Sawaal ${G.mgIdx+1}/${MCQ.length} — Behtaar sawaal choose karo!</div>
+    <div class="mcq-card">
+      <div style="font-size:.72rem;color:var(--red);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px">❌ Bekar Prompt:</div>
+      <div class="mcq-bad">${q.bad}</div>
+      <div style="font-size:.72rem;color:var(--green);margin-bottom:9px;text-transform:uppercase;letter-spacing:1px">✅ Behtaar Version Choose Karo:</div>
+      <div class="mcq-opts" id="mopts"></div>
+      <div class="mcq-feedback" id="mfb"></div>
+    </div>
+  `;
+  const opts = [...q.opts].sort(()=>Math.random()-.5);
+  const container = document.getElementById('mopts');
+  opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='mcq-opt'; b.textContent=o.t;
+    b.onclick=()=>pickMCQ(o,q,b,container);
+    container.appendChild(b);
+  });
+}
+function pickMCQ(o,q,btn,container){
+  container.querySelectorAll('.mcq-opt').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('mfb');
+  if(o.ok){
+    btn.classList.add('correct'); G.mgScore++; sfx('mcqCorrect'); changeWisdom(10); changeHair(1);
+    fb.style.cssText='display:block;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:#6ee7b7';
+    fb.innerHTML=`✅ <strong>Sahi!</strong> ${q.why}`;
+    toast('✅ Sahi jawab! +10 wisdom','good');
+  } else {
+    btn.classList.add('wrong'); sfx('mcqWrong');
+    container.querySelectorAll('.mcq-opt').forEach(b=>{ if(q.opts.find(x=>x.t===b.textContent&&x.ok)) b.classList.add('correct'); });
+    fb.style.cssText='display:block;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#fca5a5';
+    fb.innerHTML=`❌ <strong>Nahi!</strong> ${q.why}`;
+  }
+  // Next/results button
+  const nb=document.createElement('button');
+  nb.className='next-btn'; nb.style.marginTop='12px';
+  nb.textContent = (G.mgIdx+1<MCQ.length) ? `Agla Sawaal (${G.mgIdx+2}/${MCQ.length}) →` : 'Nateeja Dekho! 🎓';
+  nb.onclick=()=>{ G.mgIdx++; if(G.mgIdx<MCQ.length) renderMCQQ(); else showMCQResults(); };
+  fb.after(nb);
+  saveG();
+}
+function showMCQResults(){
+  const pct=Math.round(G.mgScore/MCQ.length*100);
+  const med=pct===100?'🏆':pct>=80?'🥇':pct>=60?'🥈':'🥉';
+  const msg=pct===100?'PERFECT! AI Expert ho tum!':pct>=80?'Zabardast! Smart Question Master!':pct>=60?'Acha! Thodi aur practice karo!':'Keep going!';
+  document.getElementById('special-wrap').innerHTML=`
+    <div class="score-card">
+      <div style="font-size:3.5rem;margin-bottom:10px">${med}</div>
+      <div style="font-size:1.8rem;font-weight:900;color:var(--gold)">${G.mgScore}/${MCQ.length}</div>
+      <div style="color:var(--dim);margin:4px 0">${pct}% correct</div>
+      <div style="color:var(--gold2);font-weight:700;margin-top:10px">${msg}</div>
+      <div style="margin:18px 0 0;background:rgba(124,58,237,.15);border:1px solid var(--border);border-radius:10px;padding:13px;font-size:.83rem;color:var(--dim)">
+        💡 <strong style="color:var(--purple2)">Yaad rakho:</strong> Smart sawaal = honest jawab!<br>
+        Ab Final Boss — Echo Crystal — tumhara intezaar kar raha hai! 😈
+      </div>
+      <button class="next-btn" style="margin-top:16px" onclick="afterMCQ()">⚔️ Final Boss Se Lado! →</button>
+    </div>
+  `;
+  changeHair(1); sfx('goldenQuestion');
+  addJournal(`Smart School: ${G.mgScore}/${MCQ.length} — ${msg}`);
+  toast(`${med} Score: ${G.mgScore}/${MCQ.length}!`,'gold');
+}
+function afterMCQ(){
+  document.getElementById('special-wrap').classList.remove('show');
+  document.getElementById('choices-wrap').style.display='flex';
+  G.done.push(5); saveG(); showLesson(EPS[4]);
+}
+
+// ══════════════════════════════════════════════
+// EP6 — BOSS BATTLE
+// ══════════════════════════════════════════════
+const BOSS_DLGS = [
+  'NOOOO! Sawaal mat karo! Main dard mein hun! 😱',
+  'AAARGH! Dono sides?! Mujhe sirf ek side chahiye! 💥',
+  'Score?! Evidence?! Tum mujhe maar rahe ho! 😰',
+  'Main... main toot raha hun... 💔',
+  'KHATAM! Main... haar... gaya... ✨'
+];
+function showBoss(){
+  G.bossHP=100; G.bossUsed=[]; saveG();
+  document.getElementById('special-wrap').classList.add('show');
+  document.getElementById('choices-wrap').style.display='none';
+  renderBoss();
+}
+function renderBoss(){
+  const sw=document.getElementById('special-wrap');
+  sw.innerHTML=`
+    <div class="boss-stage">
+      <div style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:12px;padding:12px 16px;width:100%;max-width:480px;margin-bottom:6px">
+        <div style="color:var(--red);font-weight:700;font-size:.75rem;letter-spacing:2px;margin-bottom:6px">ECHO CRYSTAL — DARINDA!</div>
+        <div id="boss-dlg" style="font-size:.92rem;color:var(--text)">😈 MWAHAHAHA! Sirf HAAN! Sawaal HARAAM HAIN! Tum mujhe nahi tor sakte!</div>
+      </div>
+      <span class="crystal-boss" id="boss-crystal">💎</span>
+      <div class="boss-hp-wrap">
+        <div style="font-size:.78rem;color:var(--red);margin-bottom:4px;display:flex;justify-content:space-between"><span>Echo Crystal HP</span><span id="boss-hp-txt">100/100</span></div>
+        <div class="boss-hp-bar"><div class="boss-hp-fill" id="boss-hp-fill" style="width:100%"></div></div>
+      </div>
+      <div style="font-size:.85rem;color:var(--gold2);margin:4px 0">✨ Apne Golden Sawaalon se attack karo!</div>
+      <div class="boss-attacks" id="boss-atks"></div>
+    </div>
+  `;
+  renderBossAttacks();
+}
+function renderBossAttacks(){
+  const c=document.getElementById('boss-atks');
+  if(!c) return;
+  c.innerHTML='';
+  ATTACKS.forEach(a=>{
+    const btn=document.createElement('button');
+    btn.className='atk-btn'+(G.bossUsed.includes(a.id)?' used':'');
+    btn.disabled=G.bossUsed.includes(a.id);
+    btn.innerHTML=`<span class="atk-icon">${a.icon}</span>${a.t}`;
+    btn.onclick=()=>bossAttack(a);
+    c.appendChild(btn);
+  });
+}
+function bossAttack(a){
+  if(G.bossUsed.includes(a.id)) return;
+  G.bossUsed.push(a.id); G.bossHP-=a.dmg;
+  sfx('bossAttack'); changeWisdom(10); showSparkles();
+  toast(`⚡ "${a.t}" — Crystal -${a.dmg} HP!`,'gold');
+  addJournal(`Boss attack: "${a.t}"`);
+  // Update HP
+  const hp=Math.max(0,G.bossHP);
+  document.getElementById('boss-hp-fill').style.width=hp+'%';
+  document.getElementById('boss-hp-txt').textContent=`${hp}/100`;
+  // Update crystal look
+  const cr=document.getElementById('boss-crystal');
+  if(cr){ if(hp<=60) cr.classList.add('crack'); if(hp<=20) cr.textContent='💔'; }
+  // Update dialogue
+  const dlgEl=document.getElementById('boss-dlg');
+  if(dlgEl) dlgEl.textContent=BOSS_DLGS[G.bossUsed.length-1]||'Tum ne mujhe tor diya!';
+  renderBossAttacks();
+  saveG();
+  if(G.bossHP<=0) setTimeout(bossWin,900);
+}
+function bossWin(){
+  const cr=document.getElementById('boss-crystal');
+  if(cr){ cr.textContent='💥'; sfx('crystalShatter'); }
+  document.querySelectorAll('.atk-btn').forEach(b=>b.disabled=true);
+  // Full hair!
+  const old=G.hair; G.hair=5;
+  renderHair(5,old,true);
+  const d=HAIR_DATA[5];
+  document.getElementById('sb-hair').textContent=d.emoji;
+  document.getElementById('sb-hair-label').textContent=d.label;
+  document.getElementById('sb-hair-fill').style.width='100%';
+  changeWisdom(20);
+  toast('🎉 Echo Crystal toot gaya! Ganji ke poore baal! 👩🦰✨','gold');
+  addJournal('BOSS DEFEATED! Ganji Sachi Churail ban gayi!');
+  // Continue button
+  setTimeout(()=>{
+    const dlgEl=document.getElementById('boss-dlg');
+    if(dlgEl){ dlgEl.innerHTML=`<span style="color:var(--gold);font-weight:900">🎉 JEET GAYI! Ganji Sachi Churail ban gayi! ✨</span>`; }
+    const c=document.getElementById('boss-atks');
+    if(c){ c.innerHTML='<button class="next-btn" onclick="afterBoss()" style="margin-top:8px">🏆 Victory Celebration Dekho! →</button>'; }
+  },1400);
+}
+function afterBoss(){
+  document.getElementById('special-wrap').classList.remove('show');
+  document.getElementById('choices-wrap').style.display='flex';
+  G.done.push(6); saveG(); showLesson(EPS[5]);
+}
+
+// ══════════════════════════════════════════════
+// VICTORY
+// ══════════════════════════════════════════════
+function showVictory(){
+  document.getElementById('lesson-overlay').classList.remove('show');
+  showScreen('s-victory');
+  sfx('victory'); bgPlay('victory');
+  speakLine('Mubarak ho! Tumne Ganji ko Sachi Churail bana diya! Tum AI Sycophancy ke expert ho!',{pitch:1.3,rate:.85});
+  // Confetti
+  if(!document.getElementById('cstyle')){
+    const s=document.createElement('style');
+    s.id='cstyle';
+    s.textContent='@keyframes cfall{from{transform:translateY(0) rotate(0);opacity:1}to{transform:translateY(110vh) rotate(720deg);opacity:0}}';
+    document.head.appendChild(s);
+  }
+  for(let i=0;i<35;i++) setTimeout(()=>{
+    const el=document.createElement('div');
+    el.style.cssText=`position:fixed;top:-20px;left:${Math.random()*100}%;font-size:${1+Math.random()*1.5}rem;z-index:999;pointer-events:none;animation:cfall ${1.5+Math.random()*2}s forwards`;
+    el.textContent=['🌟','✨','🎊','🎉','💫','⭐','🌈','💎'][Math.floor(Math.random()*8)];
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),4000);
+  },i*90);
+}
+
+// ══════════════════════════════════════════════
+// SPARKLES
+// ══════════════════════════════════════════════
+function showSparkles(){
+  const st=document.getElementById('scene-stage');
+  ['✨','⭐','💫','🌟','💥'].forEach((e,i)=>setTimeout(()=>{
+    const s=document.createElement('div');
+    s.className='sparkle'; s.textContent=e;
+    s.style.left=(15+Math.random()*70)+'%';
+    s.style.top=(10+Math.random()*60)+'%';
+    st.appendChild(s); setTimeout(()=>s.remove(),1100);
+  },i*80));
+}
+
+// ══════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════
+function toast(msg, type=''){
+  const w=document.getElementById('toast-wrap');
+  const t=document.createElement('div');
+  t.className='toast '+(type||''); t.textContent=msg;
+  w.appendChild(t); setTimeout(()=>t.remove(),3200);
+}
+
+// ══════════════════════════════════════════════
+// STARS
+// ══════════════════════════════════════════════
+function initStars(){
+  const c=document.getElementById('stars');
+  const ctx=c.getContext('2d');
+  c.width=innerWidth; c.height=innerHeight;
+  const stars=Array.from({length:200},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.5+.3,a:Math.random(),sp:Math.random()*.005+.002}));
+  function draw(){ ctx.clearRect(0,0,c.width,c.height); stars.forEach(s=>{ s.a+=s.sp; const op=(Math.sin(s.a)+1)/2*.8+.1; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fillStyle=`rgba(255,255,255,${op})`; ctx.fill(); }); requestAnimationFrame(draw); }
+  draw(); addEventListener('resize',()=>{c.width=innerWidth;c.height=innerHeight;});
+}
+
+// ══════════════════════════════════════════════
+// AUDIO ENGINE — Web Audio API (zero dependencies)
+// ══════════════════════════════════════════════
+let AC=null, MG=null, bgTimer=null, curTrack=null;
+let sfxOff=false, musOff=false, voiceOff=false, voiceOn=true;
+function unlockAudio(){
+  if(AC) return;
+  try{ AC=new(window.AudioContext||window.webkitAudioContext)(); MG=AC.createGain(); MG.gain.value=.55; MG.connect(AC.destination); }catch(e){}
+}
+function T(){ return AC?AC.currentTime:0; }
+function osc(type,f,t,dur,g){ if(!AC)return; const o=AC.createOscillator(),gn=AC.createGain(); o.type=type; o.frequency.value=f; gn.gain.setValueAtTime(g,t); gn.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(gn); gn.connect(MG); o.start(t); o.stop(t+dur+.02); }
+function oscsl(f1,f2,t,dur,g){ if(!AC)return; const o=AC.createOscillator(),gn=AC.createGain(); o.type='sine'; o.frequency.setValueAtTime(f1,t); o.frequency.exponentialRampToValueAtTime(f2,t+dur); gn.gain.setValueAtTime(g,t); gn.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(gn); gn.connect(MG); o.start(t); o.stop(t+dur+.02); }
+function nb(t,dur,g,fc){ if(!AC)return; const len=Math.ceil(AC.sampleRate*dur),buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0); for(let i=0;i<len;i++) d[i]=Math.random()*2-1; const src=AC.createBufferSource(),fl=AC.createBiquadFilter(),gn=AC.createGain(); fl.type='lowpass'; fl.frequency.value=fc||1000; gn.gain.setValueAtTime(g,t); gn.gain.exponentialRampToValueAtTime(.0001,t+dur); src.buffer=buf; src.connect(fl); fl.connect(gn); gn.connect(MG); src.start(t); src.stop(t+dur+.02); }
+
+// ══════════════════════════════════════════════════════════════
+// BACKGROUND MUSIC TRACKS — All melodic, no harsh noise/drones
+// Using real musical scales: Bhairavi (Indian minor) for mystery,
+// Major pentatonic for happy, Harmonic minor for boss
+// ══════════════════════════════════════════════════════════════
+
+// Helper: play a melodic note with attack/release envelope
+function note(freq, startT, dur, vol, type='sine') {
+  if (!AC) return;
+  const o = AC.createOscillator();
+  const g = AC.createGain();
+  const atk = Math.min(0.06, dur * 0.15);
+  const rel = Math.min(0.2,  dur * 0.4);
+  o.type = type;
+  o.frequency.value = freq;
+  g.gain.setValueAtTime(0, startT);
+  g.gain.linearRampToValueAtTime(vol, startT + atk);
+  g.gain.setValueAtTime(vol, startT + dur - rel);
+  g.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
+  o.connect(g); g.connect(MG);
+  o.start(startT); o.stop(startT + dur + 0.02);
+}
+
+// Helper: bass note (sawtooth + low pass for warmth)
+function bassNote(freq, startT, dur, vol) {
+  if (!AC) return;
+  const o = AC.createOscillator();
+  const f = AC.createBiquadFilter();
+  const g = AC.createGain();
+  o.type = 'sawtooth';
+  o.frequency.value = freq;
+  f.type = 'lowpass'; f.frequency.value = 400; f.Q.value = 2;
+  g.gain.setValueAtTime(0, startT);
+  g.gain.linearRampToValueAtTime(vol, startT + 0.04);
+  g.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
+  o.connect(f); f.connect(g); g.connect(MG);
+  o.start(startT); o.stop(startT + dur + 0.02);
+}
+
+// Helper: soft percussion hit
+function perc(startT, vol, pitchHz) {
+  if (!AC) return;
+  const o = AC.createOscillator();
+  const g = AC.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(pitchHz || 120, startT);
+  o.frequency.exponentialRampToValueAtTime(30, startT + 0.15);
+  g.gain.setValueAtTime(vol, startT);
+  g.gain.exponentialRampToValueAtTime(0.0001, startT + 0.18);
+  o.connect(g); g.connect(MG);
+  o.start(startT); o.stop(startT + 0.2);
+}
+
+// Helper: hi-hat tick
+function hihat(startT, vol) {
+  if (!AC) return;
+  const len = Math.ceil(AC.sampleRate * 0.06);
+  const buf = AC.createBuffer(1, len, AC.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const src = AC.createBufferSource();
+  src.buffer = buf;
+  const fl = AC.createBiquadFilter();
+  fl.type = 'highpass'; fl.frequency.value = 7000;
+  const g = AC.createGain();
+  g.gain.setValueAtTime(vol, startT);
+  g.gain.exponentialRampToValueAtTime(0.0001, startT + 0.06);
+  src.connect(fl); fl.connect(g); g.connect(MG);
+  src.start(startT); src.stop(startT + 0.07);
+}
+
+// ── TRACK 1: "Churail Ka Aangan" — Mystical adventure theme
+// Bhairavi-like scale: C D Eb F G Ab Bb C (Indian minor feel)
+// Slow, atmospheric, magical — NOT horror/noise
+function tMystery(t) {
+  const d = 8;
+  if (!AC) return d;
+  // Scale degrees in Hz (C3 based): C=130.8 D=146.8 Eb=155.6 F=174.6 G=196 Ab=207.6 Bb=233.1
+  const scale = [130.8, 146.8, 155.6, 174.6, 196, 207.6, 233.1, 261.6];
+  // Soft pad chords underneath (Am-ish)
+  [[130.8,155.6,196],[174.6,207.6,261.6],[146.8,174.6,220],[155.6,196,233.1]].forEach((ch,ci)=>{
+    ch.forEach(f => note(f*2, t+ci*2, 2.2, 0.035, 'sine'));
+  });
+  // Main melody — flute-like (sine)
+  const mel = [261.6,233.1,261.6,311.1,293.7,261.6,233.1,207.6,233.1,261.6,293.7,261.6,233.1,261.6,311.1,293.7];
+  mel.forEach((f,i) => note(f, t+i*0.5, 0.48, 0.08, 'sine'));
+  // Counter melody (triangle — softer, higher)
+  const cmel = [523.2,493.9,523.2,587.3,523.2,493.9,440,493.9];
+  cmel.forEach((f,i) => note(f, t+i*1+0.25, 0.9, 0.03, 'triangle'));
+  // Walking bass
+  const bass = [130.8,130.8,155.6,130.8,146.8,155.6,130.8,146.8];
+  bass.forEach((f,i) => bassNote(f, t+i*1, 0.85, 0.055));
+  // Subtle tabla-like beat
+  [0,1.5,3,4.5,6,7].forEach(bt => perc(t+bt, 0.07, 100));
+  [0.75,2.25,3.75,5.25,6.75].forEach(bt => perc(t+bt, 0.04, 180));
+  return d;
+}
+
+// ── TRACK 2: "Tension Ki Raat" — Investigation/tense adventure
+// Minor key with forward momentum — like a cartoon chase scene
+function tTense(t) {
+  const d = 6;
+  if (!AC) return d;
+  // Pizzicato-style short bass notes
+  const bassLine = [110,110,123.5,130.8,110,98,110,123.5];
+  bassLine.forEach((f,i) => bassNote(f, t+i*0.75, 0.3, 0.08));
+  // Staccato melody (like plucked strings)
+  const stac = [440,493.9,440,392,440,523.2,493.9,440,415.3,440,493.9,523.2];
+  stac.forEach((f,i) => note(f, t+i*0.5, 0.22, 0.06, 'triangle'));
+  // Rhythmic pad — creates tension without being harsh
+  [[220,261.6],[196,246.9],[220,277.2],[207.6,261.6]].forEach((ch,ci)=>{
+    ch.forEach(f => { note(f, t+ci*1.5, 1.3, 0.03, 'sine'); note(f*2, t+ci*1.5+0.75, 0.6, 0.02, 'sine'); });
+  });
+  // Heartbeat kick
+  [0,0.9,1.8,2.7,3.6,4.5].forEach(bt => { perc(t+bt, 0.1, 80); perc(t+bt+0.12, 0.06, 60); });
+  // Hi-hats
+  for(let i=0;i<24;i++) hihat(t+i*0.25, 0.025+(i%2)*0.015);
+  return d;
+}
+
+// ── TRACK 3: "Boss Ki Duniya" — Epic battle music
+// Fast harmonic minor — dramatic, exciting, NOT just noise
+function tBoss(t) {
+  const d = 4;
+  if (!AC) return d;
+  // Fast arpeggio in A harmonic minor: A B C D E F G# A
+  // 220=A  246.9=B  261.6=C  293.7=D  329.6=E  349.2=F  415.3=G#  440=A
+  const arp = [220,261.6,329.6,440,415.3,329.6,261.6,220,246.9,293.7,349.2,440,415.3,349.2,293.7,246.9];
+  arp.forEach((f,i) => note(f, t+i*0.14, 0.18, 0.065, 'sawtooth'));
+  // Powerful bass hits on beat
+  [0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5].forEach(bt => bassNote(110, t+bt, 0.22, 0.1));
+  // Brass-like stabs (detuned pair for fatness)
+  [[0,220],[1,293.7],[2,261.6],[3,329.6]].forEach(([bt,f])=>{
+    note(f,   t+bt, 0.35, 0.07, 'sawtooth');
+    note(f*1.008, t+bt, 0.35, 0.05, 'sawtooth'); // slight detune = fat sound
+  });
+  // Kick drum pattern
+  [0,0.5,1.0,1.5,2.0,2.5,3.0,3.5].forEach(bt => perc(t+bt, 0.18, 120));
+  // Snare on 2 and 4
+  [0.5,1.5,2.5,3.5].forEach(bt => {
+    const len=Math.ceil(AC.sampleRate*0.12);
+    const buf=AC.createBuffer(1,len,AC.sampleRate);
+    const dd=buf.getChannelData(0);
+    for(let i=0;i<len;i++) dd[i]=Math.random()*2-1;
+    const src=AC.createBufferSource(); src.buffer=buf;
+    const fl=AC.createBiquadFilter(); fl.type='bandpass'; fl.frequency.value=2500;
+    const gn=AC.createGain();
+    gn.gain.setValueAtTime(0.12,t+bt);
+    gn.gain.exponentialRampToValueAtTime(0.0001,t+bt+0.12);
+    src.connect(fl); fl.connect(gn); gn.connect(MG);
+    src.start(t+bt); src.stop(t+bt+0.13);
+  });
+  // 16th hi-hats
+  for(let i=0;i<16;i++) hihat(t+i*0.25, 0.03+(i%2)*0.02);
+  return d;
+}
+
+// ── TRACK 4: "Khushi Ki Dhun" — Victory / happy celebration
+// C major pentatonic — bright, cheerful, celebratory
+function tVictory(t) {
+  const d = 5;
+  if (!AC) return d;
+  // Bright melody in C major pentatonic: C E G A C (261.6 329.6 392 440 523.2)
+  const mel = [523.2,659.3,784,880,784,659.3,523.2,659.3,784,1046.5,880,784,659.3,784,523.2,659.3];
+  mel.forEach((f,i) => note(f, t+i*0.3, 0.28, 0.07, 'triangle'));
+  // Full chord pads
+  [[261.6,329.6,392,523.2],[349.2,440,523.2,698.5],[293.7,369.9,440,587.3],[261.6,329.6,392,523.2]].forEach((ch,ci)=>{
+    ch.forEach(f => note(f, t+ci*1.25, 1.2, 0.04, 'sine'));
+  });
+  // Bell-like high notes
+  [1046.5,1318.5,1568,1318.5,1046.5].forEach((f,i) => note(f, t+i*0.4+0.6, 0.6, 0.045, 'sine'));
+  // Walking bass
+  [261.6,261.6,349.2,293.7,261.6,220,261.6,293.7].forEach((f,i) => bassNote(f/2, t+i*0.6, 0.55, 0.07));
+  // Upbeat kick
+  [0,0.6,1.2,1.8,2.4,3.0,3.6].forEach(bt => perc(t+bt, 0.1, 100));
+  [0.3,0.9,1.5,2.1,2.7,3.3].forEach(bt => perc(t+bt, 0.06, 160));
+  for(let i=0;i<20;i++) hihat(t+i*0.25, 0.025);
+  return d;
+}
+
+// ── TRACK 5: "Classroom Ki Dhun" — Playful, light, fun learning music
+// G major pentatonic, bouncy feel like a cartoon
+function tClass(t) {
+  const d = 6;
+  if (!AC) return d;
+  // Bouncy xylophone melody (G maj pentatonic: G A B D E)
+  // G=392 A=440 B=493.9 D=587.3 E=659.3
+  const mel = [392,440,493.9,587.3,659.3,587.3,493.9,440,392,440,493.9,440,392,493.9,587.3,493.9];
+  mel.forEach((f,i) => note(f, t+i*0.375, 0.3, 0.08, 'triangle'));
+  // High twinkle counter melody
+  const hi = [1174.6,1318.5,1174.6,987.8,1046.5,880,987.8,1174.6];
+  hi.forEach((f,i) => note(f, t+i*0.75+0.18, 0.5, 0.035, 'sine'));
+  // Bass oom-pah
+  [196,196,220,196,174.6,196,220,246.9].forEach((f,i) => bassNote(f, t+i*0.75, 0.65, 0.06));
+  // Light percussion
+  [0,0.75,1.5,2.25,3,3.75,4.5,5.25].forEach(bt => perc(t+bt, 0.07, 140));
+  [0.375,1.125,1.875,2.625,3.375,4.125,4.875].forEach(bt => hihat(t+bt, 0.02));
+  return d;
+}
+
+// ── TRACK 6: "Seekh Ki Baat" — Calm, thoughtful lesson music
+// D Dorian mode — warm, wise, not boring
+// D E F G A B C D = 293.7 329.6 349.2 392 440 493.9 523.2 587.3
+function tLesson(t) {
+  const d = 7;
+  if (!AC) return d;
+  // Slow flowing melody
+  const mel = [440,493.9,523.2,493.9,440,392,440,349.2,392,440,493.9,523.2,587.3,523.2,493.9,440];
+  mel.forEach((f,i) => note(f, t+i*0.44, 0.42, 0.06, 'sine'));
+  // Warm chord pads (whole-note changes)
+  [[293.7,349.2,440],[261.6,329.6,392],[293.7,369.9,440],[349.2,440,523.2]].forEach((ch,ci)=>{
+    ch.forEach(f => { note(f, t+ci*1.75, 1.65, 0.04, 'sine'); note(f*2, t+ci*1.75+0.5, 1.0, 0.02, 'sine'); });
+  });
+  // Soft bass
+  [146.8,130.8,146.8,174.6,146.8,130.8,146.8,174.6].forEach((f,i) => bassNote(f, t+i*0.875, 0.82, 0.04));
+  // Very soft tick
+  [0,1.75,3.5,5.25].forEach(bt => perc(t+bt, 0.03, 200));
+  return d;
+}
+
+function bgPlay(name){
+  if(musOff||curTrack===name) return;
+  stopBg(); curTrack=name;
+  if(!AC) return;
+  // Map episode music to better track names
+  const map={
+    horror:tMystery,   // renamed: mystical adventure, not horror noise
+    spooky:tTense,     // renamed: tense adventure
+    boss:tBoss,
+    victory:tVictory,
+    classroom:tClass,
+    lesson:tLesson
+  };
+  const fn=map[name]; if(!fn) return;
+  let nx=T()+0.15;
+  const loop=()=>{ const d=fn(nx); nx+=d; };
+  loop(); bgTimer=setInterval(loop,3800);
+}
+function stopBg(){ if(bgTimer){clearInterval(bgTimer);bgTimer=null;} curTrack=null; }
+function setBgVol(v){ if(MG) MG.gain.setTargetAtTime(v,T(),.4); }
+
+// ══════════════════════════════════════════════════════════════
+// SOUND EFFECTS — cleaner, more musical versions
+// ══════════════════════════════════════════════════════════════
+function sfx(name){
+  if(sfxOff||!AC) return;
+  const t=T()+0.01;
+  if(name==='goodChoice'){
+    // Rising magical chime — C E G C (major arpeggio)
+    [523.2,659.3,784,1046.5].forEach((f,i)=>note(f,t+i*0.08,0.4,0.1,'triangle'));
+    note(1568,t+0.36,0.6,0.07,'sine');
+  }
+  else if(name==='badChoice'){
+    // Descending sad trombone
+    oscsl(330,220,t,0.35,0.1);
+    oscsl(330*1.02,220*1.02,t,0.35,0.07); // slight detune for thickness
+    note(110,t+0.15,0.3,0.06,'sawtooth');
+  }
+  else if(name==='hairGrow'){
+    // Magical shimmer: pentatonic ascending sparkle
+    [659.3,784,880,1046.5,1318.5,1568,1760].forEach((f,i)=>{
+      note(f,t+i*0.055,0.45,0.075,'sine');
+      note(f*1.005,t+i*0.055+0.025,0.3,0.03,'triangle');
+    });
+  }
+  else if(name==='hairLose'){
+    // Wah wah sad descend
+    oscsl(466.2,293.7,t,0.55,0.09);
+    oscsl(466.2*1.01,293.7*1.01,t+0.05,0.5,0.06);
+    note(146.8,t+0.3,0.35,0.07,'sawtooth');
+  }
+  else if(name==='goldenQuestion'){
+    // Royal fanfare — G C E G C (bugle call style)
+    [392,523.2,659.3,784,1046.5].forEach((f,i)=>note(f,t+i*0.1,0.55,0.1,'triangle'));
+    note(1568,t+0.52,0.8,0.08,'sine');
+    note(2093,t+0.62,0.6,0.05,'sine');
+    // Add glittery high sparkle
+    [1760,2093,2637].forEach((f,i)=>note(f,t+0.7+i*0.06,0.3,0.04,'sine'));
+  }
+  else if(name==='bossAttack'){
+    // Heavy punch + metallic ring
+    oscsl(200,35,t,0.25,0.22);
+    note(440,t,0.15,0.07,'sawtooth');
+    note(880,t+0.05,0.1,0.04,'square');
+    // Impact body
+    const len=Math.ceil(AC.sampleRate*0.15);
+    const buf=AC.createBuffer(1,len,AC.sampleRate);
+    const dd=buf.getChannelData(0);
+    for(let i=0;i<len;i++) dd[i]=Math.random()*2-1;
+    const src=AC.createBufferSource(); src.buffer=buf;
+    const fl=AC.createBiquadFilter(); fl.type='bandpass'; fl.frequency.value=800; fl.Q.value=1;
+    const gn=AC.createGain();
+    gn.gain.setValueAtTime(0.15,t); gn.gain.exponentialRampToValueAtTime(0.0001,t+0.15);
+    src.connect(fl); fl.connect(gn); gn.connect(MG);
+    src.start(t); src.stop(t+0.16);
+  }
+  else if(name==='crystalShatter'){
+    // Glass smash — high freq burst + ring
+    [1760,2093,2637,3136].forEach((f,i)=>note(f,t+i*0.04,0.7,0.08,'sine'));
+    [1318.5,1568,1760].forEach((f,i)=>note(f,t+i*0.06+0.1,0.5,0.06,'triangle'));
+    // Crash noise
+    const len=Math.ceil(AC.sampleRate*0.5);
+    const buf=AC.createBuffer(1,len,AC.sampleRate);
+    const dd=buf.getChannelData(0);
+    for(let i=0;i<len;i++) dd[i]=Math.random()*2-1;
+    const src=AC.createBufferSource(); src.buffer=buf;
+    const fl=AC.createBiquadFilter(); fl.type='highpass'; fl.frequency.value=4000;
+    const gn=AC.createGain();
+    gn.gain.setValueAtTime(0.18,t); gn.gain.exponentialRampToValueAtTime(0.0001,t+0.5);
+    src.connect(fl); fl.connect(gn); gn.connect(MG);
+    src.start(t); src.stop(t+0.52);
+  }
+  else if(name==='crystalReveal'){
+    // Magical pop + sparkle
+    note(880,t,0.25,0.09,'sine');
+    note(1318.5,t+0.08,0.3,0.08,'sine');
+    note(1760,t+0.16,0.35,0.07,'sine');
+    note(2093,t+0.24,0.25,0.05,'sine');
+  }
+  else if(name==='sceneChange'){
+    // Soft whoosh swipe
+    oscsl(400,800,t,0.2,0.05);
+    oscsl(800,1200,t+0.15,0.15,0.03);
+    note(523.2,t+0.1,0.2,0.04,'sine');
+  }
+  else if(name==='lessonOpen'){
+    // Wise book open — harp-like ascending
+    [261.6,329.6,392,440,523.2,659.3].forEach((f,i)=>note(f,t+i*0.09,0.5,0.075,'triangle'));
+    [523.2,659.3,784].forEach((f,i)=>note(f,t+0.6+i*0.1,0.4,0.04,'sine'));
+  }
+  else if(name==='mcqCorrect'){
+    // Happy ding-ding correct!
+    note(880,t,0.4,0.1,'triangle');
+    note(1046.5,t+0.09,0.4,0.09,'triangle');
+    note(1318.5,t+0.18,0.55,0.08,'sine');
+    note(1760,t+0.28,0.45,0.065,'sine');
+    note(2093,t+0.36,0.35,0.05,'sine');
+  }
+  else if(name==='mcqWrong'){
+    // Buzzer — low descending
+    oscsl(300,180,t,0.2,0.1);
+    oscsl(300,180,t+0.15,0.2,0.09);
+    oscsl(300,150,t+0.3,0.25,0.08);
+    note(100,t+0.1,0.3,0.06,'sawtooth');
+  }
+  else if(name==='introSwoop'){
+    // Epic intro whoosh + landing chord
+    oscsl(80,600,t,0.7,0.1);
+    oscsl(80*1.01,600*1.01,t+0.05,0.65,0.07);
+    // Landing chord: C major
+    setTimeout(()=>{
+      if(!AC) return; const lt=T()+0.01;
+      [261.6,329.6,392,523.2].forEach(f=>note(f,lt,1.2,0.07,'sine'));
+    }, 650);
+  }
+  else if(name==='victory'){
+    // Grand victory fanfare — full orchestra hit
+    [523.2,659.3,784,1046.5,1318.5].forEach((f,i)=>{
+      note(f,t+i*0.07,1.2,0.1,'triangle');
+      note(f*1.003,t+i*0.07+0.03,0.9,0.04,'sawtooth');
+    });
+    [523.2,659.3,784,1046.5].forEach(f=>note(f,t+0.55,2,0.055,'sine'));
+    [1046.5,1318.5,1568,2093].forEach((f,i)=>note(f,t+0.7+i*0.12,0.8,0.045,'sine'));
+    perc(t,0.2,80); perc(t+0.15,0.14,120);
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+// VOICE SYSTEM — Urdu/Hinglish friendly with best available voice
+// ══════════════════════════════════════════════════════════════
+
+// Romanized Urdu phonetic text for speech synthesis
+// (avoids rendering Urdu script as separate chars that TTS can't handle)
+const VOICE_TEXTS = {
+  // Ganji lines per dialogue ID
+  ganji_intro: "Ji haan beta! Bilkul perfect hai! Main guarantee deti hun! Arre wah!",
+  narrator_fail: "Agley din Finn ka test wapas aaya. Score 45 out of 100. Sab ne kaha homework galat tha!",
+  good_hair: "Shabash! Tumne acha sawaal poocha! Mere baal ug rahe hain!",
+  bad_hair: "Ohh no! Yeh galat tha! Mere baal gir gaye!",
+  golden_q: "Mubarak ho! Tumne ek golden sawaal seekh liya!",
+  lesson_sycophancy: "Sycophancy matlab hamesha haan kehna, chahe kuch bhi galat ho!",
+  boss_taunt: "MWAHAHAHA! Sirf haan! Sawaal haraam hain! Tum mujhe nahi tor sakte!",
+  victory_line: "Mubarak ho! Tumne Ganji ko sachi churail bana diya! Tum AI ke expert ho!",
+};
+
+let bestVoice = null;
+let voiceReady = false;
+
+function initVoice() {
+  if (!window.speechSynthesis) return;
+
+  function pickVoice() {
+    const all = window.speechSynthesis.getVoices();
+    if (!all.length) return;
+
+    // Priority 1: Urdu voices
+    const urdu = all.find(v => v.lang === 'ur-PK' || v.lang === 'ur' || v.lang.startsWith('ur'));
+
+    // Priority 2: Hindi voices (very similar phonetics, works well for Hinglish)
+    const hindi = all.find(v => v.lang === 'hi-IN' || v.lang === 'hi' || v.lang.startsWith('hi'));
+
+    // Priority 3: Good English female voices (clear, not robotic)
+    const goodEnFemale = all.find(v =>
+      /samantha|moira|tessa|fiona|karen|veena|neerja|lekha/i.test(v.name)
+    );
+
+    // Priority 4: Any English female
+    const enFemale = all.find(v =>
+      v.lang.startsWith('en') && /female|woman|girl/i.test(v.name)
+    );
+
+    // Priority 5: Any English
+    const anyEn = all.find(v => v.lang.startsWith('en'));
+
+    bestVoice = urdu || hindi || goodEnFemale || enFemale || anyEn || all[0];
+    voiceReady = true;
+
+    if (bestVoice) {
+      console.log('🗣️ Voice selected:', bestVoice.name, bestVoice.lang);
+      const el = document.getElementById('voice-info');
+      if (el) {
+        const lang = bestVoice.lang.startsWith('ur') ? '🇵🇰 Urdu'
+                   : bestVoice.lang.startsWith('hi') ? '🇮🇳 Hindi'
+                   : '🇺🇸 English';
+        el.textContent = `${lang}: ${bestVoice.name.slice(0,18)}`;
+        el.style.color = 'rgba(167,139,250,.8)';
+      }
+    }
+  }
+
+  pickVoice();
+  window.speechSynthesis.onvoiceschanged = pickVoice;
+}
+
+function speakLine(rawText, opts={}) {
+  if (voiceOff || !window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+
+  // Clean text: remove Urdu/Arabic script chars (they confuse TTS)
+  // Keep only ASCII + common punctuation
+  let text = rawText
+    .replace(/[\u0600-\u06FF\u0750-\u077F]+/g, '') // remove Arabic/Urdu script
+    .replace(/[\u{1F300}-\u{1FFFF}]/gu, '')          // remove emoji
+    .replace(/[❌✅🥇💎⭐🌟💫⚡💥🏆📝🌳🐉🏁🎓]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 220);
+
+  if (!text || text.length < 3) return;
+
+  const u = new SpeechSynthesisUtterance(text);
+
+  if (bestVoice) u.voice = bestVoice;
+
+  // Voice character settings per role
+  const isUrduHindi = bestVoice && (bestVoice.lang.startsWith('ur') || bestVoice.lang.startsWith('hi'));
+
+  if (isUrduHindi) {
+    // Urdu/Hindi voice: natural rate, medium pitch
+    u.lang   = bestVoice.lang;
+    u.rate   = opts.rate  || 0.9;
+    u.pitch  = opts.pitch || 1.1;
+    u.volume = 0.95;
+  } else {
+    // English voice doing Hinglish — slow it down, raise pitch for Ganji character
+    u.lang   = 'en-US';
+    u.rate   = opts.rate  || 0.78;   // slower = more understandable
+    u.pitch  = opts.pitch || 1.15;
+    u.volume = 0.95;
+  }
+
+  window.speechSynthesis.speak(u);
+}
+
+// Speak Ganji's lines (high pitched, playful ghost)
+function speakGanji(text) {
+  speakLine(text, { pitch: 1.3, rate: 0.82 });
+}
+
+// Speak narrator (calm, clear)
+function speakNarrator(text) {
+  speakLine(text, { pitch: 0.95, rate: 0.80 });
+}
+
+// Speak boss (deep, menacing)
+function speakBoss(text) {
+  speakLine(text, { pitch: 0.75, rate: 0.85 });
+}
+
+function toggleMusic(){ musOff=!musOff; setBgVol(musOff?0:.55); document.getElementById('btn-music').classList.toggle('off',musOff); }
+function toggleSfx(){   sfxOff=!sfxOff;  document.getElementById('btn-sfx').classList.toggle('off',sfxOff); }
+function toggleVoice(){ voiceOff=!voiceOff; if(voiceOff) window.speechSynthesis?.cancel(); document.getElementById('btn-voice').classList.toggle('off',voiceOff); }
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+window.addEventListener('load', ()=>{
+  initStars();
+  initVoice(); // set up best available voice
+});
+// Unlock audio on first tap — start with mystical adventure music
+document.addEventListener('click', function au(){
+  unlockAudio(); setTimeout(()=>bgPlay('horror'),300); // 'horror' key → tMystery track
+  document.removeEventListener('click',au);
+});
+</script>
+</body>
+</html>
